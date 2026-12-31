@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/hermeneutic — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermeneutic is a preview tool for turning an agent’s original instruction and correction into a reviewable lesson candidate. After a human reviewer signs and…">
+<meta name="description" content="Hermeneutic is a preview tool for turning an agent correction and its original instruction into a reviewable lesson candidate. After a human reviewer signs…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta property="og:description" content="Hermeneutic is a preview tool for turning an agent’s original instruction and correction into a reviewable lesson candidate. After a human reviewer signs and…">
+<meta property="og:description" content="Hermeneutic is a preview tool for turning an agent correction and its original instruction into a reviewable lesson candidate. After a human reviewer signs…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic#software",
   "name": "hermeneutic",
-  "description": "Hermeneutic is a preview tool for turning an agent’s original instruction and correction into a reviewable lesson candidate. After a human reviewer signs and confirms it, a fresh agent can retrieve the lesson for a later instruction, assess whether it applies, and adjust its action.",
+  "description": "Hermeneutic is a preview tool for turning an agent correction and its original instruction into a reviewable lesson candidate. After a human reviewer signs it, a fresh agent session can retrieve the lesson for a later instruction and check whether it applies before acting.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic",
   "codeRepository": "https://github.com/hermes-labs-ai/hermeneutic",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-31T02:43:28.000Z",
+  "dateModified": "2026-12-31T16:03:37.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -90,7 +90,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">347·repos</span>
+    <span id="meta-count">348·repos</span>
     <span id="meta-version">hermes·v1.1.2</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermeneutic is a preview tool for turning an agent’s original instruction and correction into a reviewable lesson candidate. After a human reviewer signs and confirms it, a fresh agent can retrieve the lesson for a later instruction, assess whether it applies, and adjust its action.</p>
+    <p class="summary-text">Hermeneutic is a preview tool for turning an agent correction and its original instruction into a reviewable lesson candidate. After a human reviewer signs it, a fresh agent session can retrieve the lesson for a later instruction and check whether it applies before acting.</p>
     <ul class="summary-highlights">
-      <li>Candidates retain provenance and require signed approval.</li>
-      <li>Context retrieval uses conservative lexical overlap by default.</li>
-      <li>The current instruction takes precedence over historical context.</li>
+      <li>Preserves correction provenance and fingerprints.</li>
+      <li>Requires signed human approval before lessons enter context.</li>
+      <li>Uses conservative lexical matching by default.</li>
     </ul>
   </div>
 </section>
@@ -360,6 +360,17 @@ true. Review the finding, add evidence, or revise the draft.</p>
 to run the stable draft gate alongside LintLang and capture a single JSON receipt.
 A <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/examples/support-agent-release/README.md#run-it-on-pull-requests">reusable GitHub workflow</a>
 runs the same check on pull requests in your repository.</p>
+<h4 id="readme-use-the-gate-from-an-agent">Use the gate from an agent</h4>
+<p>Run the stable CLI check above in the shell your agent uses. If your host
+supports Agent Skills, choose <strong>one</strong> skill. The installer adds the
+skill instructions. Your agent also needs <code>hermeneutic</code> on its <code>PATH</code>.</p>
+<p>For <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/skills/hermeneutic-gate/SKILL.md">draft checks only</a>, with no session logs:</p>
+<pre><code class="language-bash">npx skills add hermes-labs-ai/hermeneutic --skill hermeneutic-gate
+</code></pre>
+<p>For <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/.agents/skills/hermeneutic/SKILL.md">draft checks and keyword recall</a>,
+start with the included fictional correction:</p>
+<pre><code class="language-bash">npx skills add hermes-labs-ai/hermeneutic --skill hermeneutic
+</code></pre>
 <h3 id="readme-structured-draft-reports">Structured draft reports</h3>
 <p>The optional structured interface uses the same gate without parsing terminal
 prose:</p>

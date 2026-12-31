@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sovit79/session-tracker — Hermes Agent Developer Tools | Hermes Atlas</title>
+<meta name="description" content="sessiontracker scans sessions from supported coding agents every 30 minutes and organizes them into agent-specific folders with monthly Markdown files. Each…">
+<link rel="canonical" href="https://hermesatlas.com/projects/sovit79/session-tracker">
+<meta property="og:title" content="sovit79/session-tracker — Hermes Atlas">
+<meta property="og:description" content="sessiontracker scans sessions from supported coding agents every 30 minutes and organizes them into agent-specific folders with monthly Markdown files. Each…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermesatlas.com/projects/sovit79/session-tracker">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=session-tracker&amp;subtitle=Track+every+coding-agent+session+%28Hermes%2C+Codex%2C+Claude+Code%2C+OpenClaw%29+in+one+Markdown+file+per+month+with+copy-paste+resume+commands%3B+self-installs+a+30-minute+sync+job.+One-PC%E2%80%A6&amp;kind=project+%C2%B7+developer+tools">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "developer tools",
+      "item": "https://hermesatlas.com/lists/developer-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "session-tracker"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://hermesatlas.com/projects/sovit79/session-tracker#software",
+  "name": "session-tracker",
+  "description": "sessiontracker scans sessions from supported coding agents every 30 minutes and organizes them into agent-specific folders with monthly Markdown files. Each session entry can include a title, a first-message summary, activity times, and a resume command; the tool also provides commands to view, search, and sync session logs.",
+  "url": "https://hermesatlas.com/projects/sovit79/session-tracker",
+  "codeRepository": "https://github.com/sovit79/session-tracker",
+  "applicationCategory": "DeveloperApplication",
+  "programmingLanguage": "Python",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "author": {
+    "name": "sovit79",
+    "url": "https://github.com/sovit79"
+  },
+  "dateModified": "2026-12-23T01:48:00.000Z",
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": {
+      "@type": "LikeAction"
+    },
+    "userInteractionCount": 1
+  },
+  "isPartOf": {
+    "@id": "https://hermesatlas.com/#website"
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/page.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
+  <div class="mast-meta" aria-label="Site metadata">
+    <span id="meta-count">348·repos</span>
+    <span id="meta-version">hermes·v1.1.2</span>
+    <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
+  </div>
+  <nav class="mast-nav" aria-label="Primary">
+    <a href="/ecosystem/" class="active">ecosystem</a>
+    <a href="/lists/">lists</a>
+    <a href="/skills/">skills</a>
+    <a href="/plugins/">plugins</a>
+    <a href="/use-cases/">use cases</a>
+    <a href="/guide/">handbook</a>
+    <a href="/masterclass/">masterclass</a>
+    <a href="/dev/">dev</a>
+    <a href="/reports/">reports</a>
+    <a href="https://github.com/ksimback/hermes-ecosystem">source</a>
+  </nav>
+  <button id="theme-toggle" class="mast-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="tt-icon tt-light" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>
+    </span>
+    <span class="tt-icon tt-dark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </span>
+  </button>
+</header>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">home</a><span class="sep">/</span><a href="/lists/developer-tools">developer tools</a><span class="sep">/</span>session-tracker
+</div>
+
+<main id="main">
+
+<section class="project">
+  <h1 class="project-name">
+    <span class="org">sovit79</span><span class="slash">/</span>session-tracker
+  </h1>
+  <p class="project-desc">Track every coding-agent session (Hermes, Codex, Claude Code, OpenClaw) in one Markdown file per month with copy-paste resume commands; self-installs a 30-minute sync job. One-PC verified, agent install contract included.</p>
+
+  <div class="meta-row">
+    <span class="stars">★ 1</span>
+    <span><span class="meta-label">lang</span>Python</span>
+    <span><span class="meta-label">license</span>MIT</span>
+    
+    <span><span class="meta-label">updated</span>2026-12-23</span>
+  </div>
+
+  <div class="actions">
+    <a href="https://github.com/sovit79/session-tracker" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
+    
+  </div>
+</section>
+
+
+
+
+
+
+<section class="project-summary">
+  <div class="section-label">overview</div>
+  <div>
+    <p class="summary-text">sessiontracker scans sessions from supported coding agents every 30 minutes and organizes them into agent-specific folders with monthly Markdown files. Each session entry can include a title, a first-message summary, activity times, and a resume command; the tool also provides commands to view, search, and sync session logs.</p>
+    <ul class="summary-highlights">
+      <li>Schedules synchronization every 30 minutes.</li>
+      <li>Stores logs in agent-specific monthly Markdown files.</li>
+      <li>Includes commands to view, search, and sync sessions.</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<details class="readme-details">
+  <summary class="readme-toggle">full readme from github</summary>
+  <section class="readme" data-nosnippet>
+    <p><img src="https://raw.githubusercontent.com/sovit79/session-tracker/HEAD/docs/images/banner.png" alt="banner" loading="lazy" decoding="async"></p>
+<p><a href="https://github.com/sovit79/session-tracker/blob/HEAD/README.md">한국어</a> · <a href="https://github.com/sovit79/session-tracker/blob/HEAD/README.en.md">English</a> · <a href="https://github.com/sovit79/session-tracker/blob/HEAD/README.zh-CN.md">中文</a> · <a href="https://github.com/sovit79/session-tracker/blob/HEAD/README.ja.md">日本語</a> · <a href="https://github.com/sovit79/session-tracker/blob/HEAD/README.es.md">Español</a></p>
+<h2 id="readme-sessiontracker">sessiontracker</h2>
+<p>Hermes · Codex · Claude Code · OpenClaw · jcode · Gemini(Qwen/iFlow 포함) · pi · Continue · Roo Code/Cline/Kilo · Amazon Q — 여러 코딩 에이전트를 쓰다 보면 "그 세션 어디로 가지?"가 문제다.
+이 도구는 설치 한 번으로 <strong>30분마다</strong> 이 PC에 설치된 모든 에이전트의 세션을 스캔해 <strong>에이전트별 폴더 · 월별 MD 파일</strong>로 정리한다.
+각 세션마다 제목, 첫 메시지 요약, 활동 시간, 그리고 <strong>복붙하면 바로 돌아가는 재개 명령어</strong>가 들어간다.
+규약(<code>~/.&lt;agent&gt;/sessions/</code>)을 따르는 신규 에이전트는 <strong>코드 없이 자동 탐지</strong>된다.</p>
+<pre><code>바탕화면\session-tracker\          ← OneDrive로 리디렉션된 바탕화면도 자동 인식
+├── hermes\2026-12.md              ← 에이전트 폴더 안에 월별 파일
+├── codex\2026-07.md ...
+├── gemini\  pi\  claude\ ...
+└── index.json                     ← 스캔 캐시 (재개 명령·검색의 원본)
+</code></pre>
+<h3 id="readme-설치-링크-한-줄">설치 (링크 한 줄)</h3>
+<p>Windows PowerShell:</p>
+<pre><code class="language-powershell">iwr https://raw.githubusercontent.com/sovit79/session-tracker/main/install.ps1 | iex
+</code></pre>
+<p>macOS / Linux:</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/sovit79/session-tracker/main/install.sh | bash
+</code></pre>
+<p>설치가 하는 일: 저장소 받기 → 첫 동기화 → 30분 주기 스케줄 등록(Windows=Task Scheduler, POSIX=cron) → <code>sessiontracker</code> 명령을 PATH에 등록. AI 에이전트가 대신 설치한다면 <a href="https://github.com/sovit79/session-tracker/blob/HEAD/AI-INSTALL.md">AI-INSTALL.md</a>의 왕복 검증 계약을 따른다.</p>
+<h3 id="readme-명령">명령</h3>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sessiontracker</code></td>
+<td>에이전트별 월 목록 + 세션 수</td>
+</tr>
+<tr>
+<td><code>sessiontracker 2026-12</code></td>
+<td>그 달 로그 전체 출력 — 에이전트 파일 병합 (월을 쳐서 보는 것까지가 명령어다)</td>
+</tr>
+<tr>
+<td><code>sessiontracker view 2026-12 --agent hermes</code></td>
+<td>에이전트별 필터</td>
+</tr>
+<tr>
+<td><code>sessiontracker search 로고</code></td>
+<td>제목·내용·id 전세션 검색</td>
+</tr>
+<tr>
+<td><code>sessiontracker sync</code></td>
+<td>수동 즉시 동기화</td>
+</tr>
+<tr>
+<td><code>sessiontracker status</code></td>
+<td>마지막 동기화·30분 작업 ON/OFF</td>
+</tr>
+<tr>
+<td><code>sessiontracker agents</code></td>
+<td>에이전트별 감지된 세션 수</td>
+</tr>
+<tr>
+<td><code>sessiontracker install</code> / <code>uninstall</code></td>
+<td>스케줄 등록 / 제거 (제거해도 월 파일은 남는다)</td>
+</tr>
+</tbody></table>
+<h3 id="readme-산출물-생김새">산출물 생김새</h3>
+<p><img src="https://raw.githubusercontent.com/sovit79/session-tracker/HEAD/docs/images/terminal.png" alt="terminal" loading="lazy" decoding="async"></p>
+<pre><code class="language-markdown">## 2026-12-07 (월)
+
+### Hermes · 로컬 벡터 DB 세팅
+- 내용: chroma 로컬에서 돌려보고 임베딩 붙여봐
+- 재개: `hermes --resume local-3f2a9c...`
+- 시간: 12-07 05:14 → 12-07 20:19 · model qwen3.8-flash · msgs 720
+- 경로: `C:\Users\you\proj`
+
+### Codex · Prohandz resume polish
+- 재개: `codex resume 019f70e8-22e7-...`
+- 시간: 12-05 21:31 → 12-06 00:12 · prompts 14
+</code></pre>
+<p>한 세션이 며칠에 걸치면 <strong>시작한 날</strong>에 뜨고, <code>→ 마지막 활동</code> 시각이 동기화마다 갱신된다.
+다음 달에 같은 세션을 이어 쓰면 그 세션은 여전히 시작 월 파일에 있되 최근 활동 시각이 갱신된다 — 파일은 달마다 하나씩 추가된다.</p>
+<h3 id="readme-지원하는-에이전트">지원하는 에이전트</h3>
+<table>
+<thead>
+<tr>
+<th>에이전트</th>
+<th>세션 저장 위치</th>
+<th>재개 명령</th>
+<th>이 PC 검증(2026-12-07)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hermes (전체 프로필 포함)</td>
+<td><code>%LOCALAPPDATA%\hermes\state.db</code> + <code>profiles\*\state.db</code> (sqlite)</td>
+<td><code>hermes --resume &lt;id&gt;</code></td>
+<td>76세션 ✓</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>~/.codex/sessions/**/rollout-*.jsonl</code> + <code>history.jsonl</code></td>
+<td><code>codex resume &lt;id&gt;</code></td>
+<td>53세션 ✓</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>~/.claude/projects/&lt;slug&gt;/&lt;uuid&gt;.jsonl</code></td>
+<td><code>cd &lt;경로&gt; &amp;&amp; claude --resume &lt;id&gt;</code></td>
+<td>11세션 ✓</td>
+</tr>
+<tr>
+<td>Gemini CLI (Qwen Code·iFlow는 같은 포크 레이아웃)</td>
+<td><code>~/.gemini/tmp/&lt;proj&gt;/chats/session-*.json</code></td>
+<td><code>gemini --resume &lt;id&gt;</code> ※</td>
+<td>21세션 ✓</td>
+</tr>
+<tr>
+<td>pi</td>
+<td><code>~/.pi/agent/sessions/&lt;cwd&gt;/&lt;iso&gt;_&lt;uuid&gt;.jsonl</code></td>
+<td><code>pi --session "&lt;파일&gt;"</code> ※</td>
+<td>4세션 ✓</td>
+</tr>
+<tr>
+<td>Roo Code / Cline / Kilo</td>
+<td><code>%APPDATA%\&lt;Code|Cursor|…&gt;\User\globalStorage\&lt;확장&gt;\tasks\_index.json</code></td>
+<td>IDE 확장 이력에서 재개 (CLI 없음)</td>
+<td>Roo 8세션 ✓</td>
+</tr>
+<tr>
+<td>Amazon Q</td>
+<td><code>~/.aws/amazonq/history/chat-history-*.json</code></td>
+<td>IDE 확장 탭에서 재개</td>
+<td>1세션 ✓</td>
+</tr>
+<tr>
+<td>Continue</td>
+<td><code>~/.continue/sessions/</code></td>
+<td>IDE에서 열기 (CLI 없음)</td>
+<td>1세션 ✓</td>
+</tr>
+<tr>
+<td>OpenClaw</td>
+<td><code>~/.openclaw/agents/&lt;agent&gt;/sessions/*.jsonl</code></td>
+<td><code>openclaw agent --session &lt;id&gt;</code> ※</td>
+<td>경로 대응 (세션 0)</td>
+</tr>
+<tr>
+<td>jcode</td>
+<td><code>~/.jcode/sessions/*.json</code></td>
+<td><code>jcode --resume &lt;id&gt;</code></td>
+<td>경로·재개 upstream 문서 확인 (미설치)</td>
+</tr>
+<tr>
+<td>그 외 규약 에이전트</td>
+<td><code>~/.&lt;name&gt;/sessions</code>·<code>chats</code>·<code>history</code></td>
+<td>파일 경로 안내</td>
+<td><strong>자동 탐지</strong> ✓</td>
+</tr>
+</tbody></table>
+<p>※ 재개 명령 실물 왕복 미확인 — 대상 머신의 <code>--help</code>로 확인 후 쓸 것(AI-INSTALL 규칙). 어댑터 추가는 <code>sessiontracker/adapters/</code>에 파일 하나 + <code>REGISTRY</code> 한 줄이다.</p>
+<h3 id="readme-검증--성공-판정은-결과물로만">검증 — 성공 판정은 결과물로만</h3>
+<table>
+<thead>
+<tr>
+<th>주장</th>
+<th>통과 조건</th>
+<th>관찰 (2026-12-07, Windows 11 / python 3.13–3.14)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>전 에이전트 스캔</td>
+<td>sync 후 세션 &gt; 0</td>
+<td>175세션 · 8개 에이전트 폴더(amazonq·claude·codex·continue·gemini·hermes·pi·roo) → 월 파일 19개 (2025-03 ~ 2026-12)</td>
+</tr>
+<tr>
+<td>30분 자동 갱신</td>
+<td>태스크 등록 + 실동작</td>
+<td><code>SessionTracker-Sync</code> 등록, 강제 실행 2회로 <code>settings.json</code> 갱신 확인(22:11), 인터프리터는 <code>C:\Python313</code> 고정</td>
+</tr>
+<tr>
+<td>멱등성</td>
+<td>동기화 2회 산출물 동일</td>
+<td>타임스탬프 줄 제외 diff 0</td>
+</tr>
+<tr>
+<td>재개 가능한가</td>
+<td>MD의 명령 복붙 실행</td>
+<td><code>- 재개:</code> 라인 확인, Hermes 재개 ID 실존</td>
+</tr>
+<tr>
+<td>설치 왕복</td>
+<td><code>scripts/verify.ps1</code></td>
+<td>exit 0</td>
+</tr>
+</tbody></table>
+<h3 id="readme-함정">함정</h3>
+<ol>
+<li><strong>월 파일은 통째로 다시 쓰인다.</strong> MD에 손으로 메모를 해두면 다음 동기화(≤30분)에서 사라진다. 메모는 별도 파일에.</li>
+<li>데이터 홈은 <strong>바탕화면</strong> 기준 — OneDrive 리디렉션(<code>E:\OneDrive\바탕 화면</code>)까지 <code>SHGetFolderPathW</code>로 잡는다. 없으면 <code>~\session-tracker</code>, <code>SESSIONTRACKER_HOME</code>이 최우선.</li>
+<li><code>schtasks</code>는 한국어 Windows에서 cp949로 출력한다 — 이 도구는 모두 <code>errors="replace"</code>로 읽는다. 배치 파일(<code>sync.cmd</code>)도 한글 경로 때문에 <strong>mbcs</strong>로 쓴다.</li>
+<li>Hermes의 <code>state.db</code>는 게이트웨이가 쓰는 중인 WAL sqlite다. <strong>읽기도(read-only URI)</strong> 로만 열 것 — 복사본 만들지 않아도 안전하다. 기본 프로필 외 <code>profiles\*\state.db</code>도 전부 읽는다.</li>
+<li>Codex rollout은 <code>.jsonl.zst</code>(zstd)로 압축된다. 풀지 않는다 — <code>history.jsonl</code>과 <code>session_index.jsonl</code>만으로 제목·요약·시간이 다 나온다. stdlib만으로 zstd를 못 푸는 게 이유의 절반이다.</li>
+<li>Claude 첫 user 메시지는 <code>&lt;command-name&gt;</code>류 시스템 주입이 많다 — 필터링 안 하면 제목이 태그 덩어리가 된다.</li>
+<li>재개는 cwd가 필요할 수 있다(특히 Claude). MD의 <code>경로:</code> 라인을 먼저 <code>cd</code> 하고 실행한다.</li>
+<li><code>.ps1</code>에 한글이 있으면 <strong>UTF-8 BOM 필수</strong> — BOM 없으면 PowerShell 5.1이 cp949로 디코딩해서 한글 출력 전부 깨진다.</li>
+</ol>
+<h3 id="readme-관련-저장소">관련 저장소</h3>
+<p>📝 배경 설명 글: <a href="https://sovit79.tistory.com/201?utm_source=github&amp;utm_medium=organic&amp;utm_campaign=tistory-hub&amp;utm_content=readme_session_tracker_v1">https://sovit79.tistory.com/201?utm_source=github&amp;utm_medium=organic&amp;utm_campaign=tistory-hub&amp;utm_content=readme_session_tracker_v1</a></p>
+<p><a href="https://github.com/sovit79/ditto-winv">ditto-winv</a> · <a href="https://github.com/sovit79/gridtile">gridtile</a> · <a href="https://github.com/sovit79/jcode-termux">jcode-termux</a> · <a href="https://github.com/sovit79/lazzy-anthropic-alibaba">lazzy-anthropic-alibaba</a> · <a href="https://github.com/sovit79/telegram-agent-live-chat">telegram-agent-live-chat</a></p>
+<h3 id="readme-같은-제작자의-도구">같은 제작자의 도구</h3>
+<ul>
+<li><strong><a href="https://myskill.cloud/?utm_source=github&amp;utm_medium=organic&amp;utm_campaign=myskill&amp;utm_content=readme_session_tracker_v1">MySkill</a></strong> — 에이전트 스킬을 URL 하나로 공유하는 개인 스킬 서버(Markdown + MCP, 무료로 시작).</li>
+<li><strong><a href="https://sovit79.tistory.com/201?utm_source=github&amp;utm_medium=organic&amp;utm_campaign=tistory-hub&amp;utm_content=readme_session_tracker_v1">티스토리 블로그</a></strong> — 이 도구의 배경과 코딩 에이전트 운용 글.</li>
+</ul>
+<h3 id="readme-라이선스">라이선스</h3>
+<p>MIT. 이 저장소는 한 대의 PC에서 검증한 절차만 담는다. 토큰은 저장소에 없다. 세션 내용(제목·첫 메시지)은 사용자 홈의 MD에만 존재하며 저장소로 올라가지 않는다.</p>
+<hr>
+<h3 id="readme--후원-solana">☕ 후원 (Solana)</h3>
+<pre><code>7ezFFRe8fvEPPFySXcgUZoh9sHWN7De7gDCEVceVgDGm
+</code></pre>
+<p>SOL·USDC·USDT 모두 이 주소 하나로 받는다 (SPL 네트워크). <strong>SPL 외 네트워크로 보내면 회수 불가</strong>이며, 이 주소와 다른 주소를 요구하는 사람은 전부 사기다. 유료 애는 스토어 구매가 가장 좋은 후원, 코인은 그 다음이다.</p>
+
+  </section>
+</details>
+
+<aside class="related" aria-label="Related repos">
+  <div>
+    <div class="section-label">more in developer tools</div>
+    <div class="section-sub">other repos in this category, ranked by stars.</div>
+  </div>
+  <div>
+    <div class="related-list">
+      <a class="related-row" href="/projects/colbymchenry/codegraph">
+        <div class="stars">★ 81.6K</div>
+        <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
+      </a>
+      <a class="related-row" href="/projects/junhoyeo/tokscale">
+        <div class="stars">★ 6.1K</div>
+        <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
+      </a>
+      <a class="related-row" href="/projects/Javis603/token-monitor">
+        <div class="stars">★ 5.2K</div>
+        <div class="name"><span class="org">Javis603 /</span> token-monitor</div>
+      </a>
+      <a class="related-row" href="/projects/liaohch3/claude-tap">
+        <div class="stars">★ 3.4K</div>
+        <div class="name"><span class="org">liaohch3 /</span> claude-tap</div>
+      </a>
+      <a class="related-row" href="/projects/bergside/typeui">
+        <div class="stars">★ 2.3K</div>
+        <div class="name"><span class="org">bergside /</span> typeui</div>
+      </a>
+      <a class="related-row" href="/projects/hashgraph-online/hol-guard">
+        <div class="stars">★ 1.3K</div>
+        <div class="name"><span class="org">hashgraph-online /</span> hol-guard</div>
+      </a>
+      <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
+        <div class="stars">★ 919</div>
+        <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
+      </a>
+      <a class="related-row" href="/projects/joeynyc/hermes-skins">
+        <div class="stars">★ 653</div>
+        <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
+      </a>
+    </div>
+    <p class="list-link"><a href="/lists/developer-tools">see all developer tools →</a></p>
+  </div>
+</aside>
+
+</main>
+
+<footer class="page-footer">
+  <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
+</footer>
+
+<script src="/assets/js/theme-toggle.js" defer></script>
+<script src="/assets/js/masthead-fetch.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
