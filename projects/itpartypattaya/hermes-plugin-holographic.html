@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-plugin-holographic — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and…">
+<meta name="description" content="Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic">
 <meta property="og:title" content="itpartypattaya/hermes-plugin-holographic — Hermes Atlas">
-<meta property="og:description" content="Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and…">
+<meta property="og:description" content="Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it runs without API keys, network access, or model calls; meaning-based search and other listed add-ons are optional.",
+  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without API keys, network access, or model calls; optional features include online meaning-based search, rescoring, and automatic extraction.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-30T12:35:46.000Z",
+  "dateModified": "2027-01-01T00:25:11.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -90,7 +90,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">347·repos</span>
+    <span id="meta-count">348·repos</span>
     <span id="meta-version">hermes·v1.1.2</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-30</span>
+    <span><span class="meta-label">updated</span>2027-01-01</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it runs without API keys, network access, or model calls; meaning-based search and other listed add-ons are optional.</p>
+    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without API keys, network access, or model calls; optional features include online meaning-based search, rescoring, and automatic extraction.</p>
     <ul class="summary-highlights">
-      <li>Stores fact history and supports forgetting.</li>
-      <li>Can keep separate stores by profile, person, chat, or topic.</li>
-      <li>Optional online meaning-based search is off by default.</li>
+      <li>Keeps fact history, including changes, corrections, and merges.</li>
+      <li>Supports separate stores by profile, person, chat, or topic.</li>
+      <li>Can recall up to five relevant facts before a turn.</li>
     </ul>
   </div>
 </section>
@@ -285,7 +285,7 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <tr>
 <td><code>auto_extract</code></td>
 <td><code>false</code></td>
-<td>Store user sentences that state a preference or decision (English, Russian, Ukrainian, Chinese, French, Spanish, Korean, German) after each completed turn, and also before context compression and at session end (not in <code>scope: user</code>, where a whole transcript cannot be attributed), at trust 0.4; questions, replies to the assistant ("I like that, sounds good") and restatements of a stored fact (the same words in the same order, whatever their form) are skipped. In a store several people write to (not <code>scope: user</code>) the fact opens with its author's display name ("Leon: I prefer green tea."), and a sentence nobody can be named for — an observed group message, a transcript without authors, an author without a plain name — is not stored (0.39.1). Orders to the assistant, rules for its behaviour and requests to remember something ("Always answer in German.", "Rule: no card ids in the text.", "Remember that I am off on Mondays.") are not extracted, in any language: a rule for every turn belongs in the built-in memory (see "Standing rules" above)</td>
+<td>Store user sentences that state a preference or decision (English, Russian, Ukrainian, Chinese, French, Spanish, Korean, German, Indonesian) after each completed turn, and also before context compression and at session end (not in <code>scope: user</code>, where a whole transcript cannot be attributed), at trust 0.4; questions, replies to the assistant ("I like that, sounds good") and restatements of a stored fact (the same words in the same order, whatever their form) are skipped. In a store several people write to (not <code>scope: user</code>) the fact opens with its author's display name ("Leon: I prefer green tea."), and a sentence nobody can be named for — an observed group message, a transcript without authors, an author without a plain name — is not stored (0.39.1). Orders to the assistant, rules for its behaviour and requests to remember something ("Always answer in German.", "Rule: no card ids in the text.", "Remember that I am off on Mondays.") are not extracted, in any language: a rule for every turn belongs in the built-in memory (see "Standing rules" above)</td>
 </tr>
 <tr>
 <td><code>mirror_memory_writes</code></td>
@@ -728,7 +728,7 @@ months on, a rule the user set and a guess the agent made looked the same.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.4K</div>
+        <div class="stars">★ 78.2K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
@@ -744,7 +744,7 @@ months on, a rule the user set and a guess the agent made looked the same.</p>
         <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
       <a class="related-row" href="/projects/topoteretes/cognee">
-        <div class="stars">★ 34.3K</div>
+        <div class="stars">★ 34.4K</div>
         <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
       <a class="related-row" href="/projects/supermemoryai/supermemory">

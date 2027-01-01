@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files without a model or API key and can…">
+<meta name="description" content="LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files individually and can compare…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files without a model or API key and can…">
+<meta property="og:description" content="LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files individually and can compare…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files without a model or API key and can compare instructions across files for potential conflicts.",
+  "description": "LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files individually and can compare instructions across files to flag issues such as broken paths and conflicting directives; findings are advisory by default.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-31T19:37:58.000Z",
+  "dateModified": "2027-01-01T05:58:35.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-31</span>
+    <span><span class="meta-label">updated</span>2027-01-01</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files without a model or API key and can compare instructions across files for potential conflicts.</p>
+    <p class="summary-text">LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files individually and can compare instructions across files to flag issues such as broken paths and conflicting directives; findings are advisory by default.</p>
     <ul class="summary-highlights">
-      <li>Run scans from the command line with Python 3.10+ and uv.</li>
-      <li>Includes options for repository discovery and cross-file orchestration checks.</li>
-      <li>Provides examples for adding checks to GitHub Actions.</li>
+      <li>Runs without a model or API key.</li>
+      <li>Supports repository discovery and CI checks.</li>
+      <li>Includes an optional cross-file orchestration check.</li>
     </ul>
   </div>
 </section>
@@ -176,12 +176,20 @@
 <p><strong>Upgrading to 1.0?</strong> Read the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/compatibility.md#stability-in-1x">1.x compatibility commitments</a> and compare reports on the same inputs before switching a blocking check.</p>
 <h3 id="readme-quickstart">Quickstart</h3>
 <p>From the project root, run this with <a href="https://docs.astral.sh/uv/">uv</a> and Python 3.10+.</p>
-<pre><code class="language-bash">uvx --isolated lintlang scan --discover .
-</code></pre>
-<p>To find instructions that contradict each other across files, add <code>--orchestration</code>.</p>
 <pre><code class="language-bash">uvx --isolated lintlang scan --discover . --orchestration
 </code></pre>
-<p>It compares rules such as “always run tests” and “never run tests” when the rest of the wording matches. It misses reworded conflicts and can report a false conflict, for example when no agent reads both files.</p>
+<p>This checks each agent file it finds and also compares instructions across those files. For example, put <code>Always run tests</code> in <code>AGENTS.md</code> and <code>Never run tests</code> in <code>CLAUDE.md</code>. LintLang 1.0.1 prints:</p>
+<pre><code class="language-text">  SUMMARY — 2 of 2 inputs inspected in 0.02s
+  1 REVIEW, 1 PASS — 1 MEDIUM
+  ~ [MEDIUM] O1: AGENTS.md:1 vs CLAUDE.md:1  Two instruction files give opposite explicit directives for the same action: 'Always run tests' and 'Never run tests'.
+    → Review both instructions and reconcile them, or state the conditions that make each one apply.
+  Use --show-all for all findings, evidence and confidence details.
+</code></pre>
+<p><code>--orchestration</code> compares direct opposites, such as “always” and “never”, when the rest of the wording matches. It misses reworded conflicts. LintLang 1.0.1 also misses matching rules that contain inline code, such as a command in backticks, or that start in bold. It can report a false conflict when no agent reads both files, or when two commands differ only in spaces inside quotes.</p>
+<p>Findings are advisory by default. Add <code>--fail-on review</code> to make this example exit 1.</p>
+<p>To check each file on its own, leave the flag out. The two files above then both pass.</p>
+<pre><code class="language-bash">uvx --isolated lintlang scan --discover .
+</code></pre>
 <p>For <code>REVIEW</code> or <code>FAIL</code>, start with the reported file and line. Check the suggested fix, edit the file and scan again. Use <code>--show-all</code> to see every finding.</p>
 <p><a name="readme-try-one-instruction"></a>
 No files found? <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#try-one-instruction">Try one instruction</a> in an empty folder.</p>

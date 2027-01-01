@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ucsandman/DashClaw — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="DashClaw is a self-hostable approval layer for AI agent actions. Supported enforcement integrations can pause actions for review before execution, while other…">
+<meta name="description" content="DashClaw is a self-hostable approval layer that evaluates agent actions and can block calls before execution through supported enforcement integrations. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ucsandman/DashClaw">
 <meta property="og:title" content="ucsandman/DashClaw — Hermes Atlas">
-<meta property="og:description" content="DashClaw is a self-hostable approval layer for AI agent actions. Supported enforcement integrations can pause actions for review before execution, while other…">
+<meta property="og:description" content="DashClaw is a self-hostable approval layer that evaluates agent actions and can block calls before execution through supported enforcement integrations. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ucsandman/DashClaw">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ucsandman/DashClaw#software",
   "name": "DashClaw",
-  "description": "DashClaw is a self-hostable approval layer for AI agent actions. Supported enforcement integrations can pause actions for review before execution, while other integrations require the caller to honor the verdict; decisions are recorded in a ledger.",
+  "description": "DashClaw is a self-hostable approval layer that evaluates agent actions and can block calls before execution through supported enforcement integrations. It routes pending requests for review, records decisions in a ledger, and supports integrations including Claude Code, Codex, Hermes, OpenClaw, MCP, Node, Python, and REST.",
   "url": "https://hermesatlas.com/projects/ucsandman/DashClaw",
   "codeRepository": "https://github.com/ucsandman/DashClaw",
   "applicationCategory": "BusinessApplication",
@@ -56,7 +56,7 @@
     "name": "ucsandman",
     "url": "https://github.com/ucsandman"
   },
-  "dateModified": "2026-12-31T19:56:17.000Z",
+  "dateModified": "2027-01-01T07:08:06.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-31</span>
+    <span><span class="meta-label">updated</span>2027-01-01</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">DashClaw is a self-hostable approval layer for AI agent actions. Supported enforcement integrations can pause actions for review before execution, while other integrations require the caller to honor the verdict; decisions are recorded in a ledger.</p>
+    <p class="summary-text">DashClaw is a self-hostable approval layer that evaluates agent actions and can block calls before execution through supported enforcement integrations. It routes pending requests for review, records decisions in a ledger, and supports integrations including Claude Code, Codex, Hermes, OpenClaw, MCP, Node, Python, and REST.</p>
     <ul class="summary-highlights">
-      <li>Review pending actions in an inbox, CLI, or phone PWA.</li>
-      <li>Approve individual actions or preview scoped grants.</li>
-      <li>Supports Claude Code, Codex, Hermes, OpenClaw, MCP, Node, and Python.</li>
+      <li>Supported hooks and gateway integrations can cancel blocked calls.</li>
+      <li>Review pending actions in the inbox, CLI, or phone PWA.</li>
+      <li>Decision records and signed exports support later review.</li>
     </ul>
   </div>
 </section>
@@ -244,7 +244,7 @@
   decision=block  (fail-closed, hook exit 2)
   -&gt; tool call cancelled. never executed. decision recorded in the ledger.
 </code></pre>
-<p><strong>What a fresh install holds.</strong> Those four catches came from the maintainer's own instance, which runs more rules than the default. The default pack is narrow on purpose: an approval request every ten seconds trains people to turn the guard off. Out of the box it holds <code>rm -rf</code> on your home directory or the filesystem root, raw disk overwrites, a force push to a protected branch, writes to secret files, a recursive delete of a Windows user profile, and purchases it can classify. Of the four lines above, a fresh install holds only the force push. The other three run until you put the matching rule on your Short List in <code>/policies</code>. <a href="https://www.dashclaw.io/stops">dashclaw.io/stops</a> shows the real verdict for each dangerous command class it covers, default first, produced by running each command through the shipped hook and guard (<code>npm run stops:generate</code>).</p>
+<p><strong>What a fresh install holds.</strong> Those four catches came from the maintainer's own instance, which runs more rules than the default. The default pack is narrow on purpose: an approval request every ten seconds trains people to turn the guard off. Out of the box it holds <code>rm -rf</code> on your home directory, the filesystem root or the whole folder the agent works in, <code>DROP TABLE</code>, <code>TRUNCATE</code> and a <code>DELETE</code> or <code>UPDATE</code> with no <code>WHERE</code> through <code>psql</code>, raw disk overwrites, a force push to a protected branch, writes to secret files, a recursive delete of a Windows user profile, and purchases it can classify. Of the four lines above, a fresh install holds the first three. The fourth runs until you put the matching rule on your Short List in <code>/policies</code>. <a href="https://www.dashclaw.io/stops">dashclaw.io/stops</a> shows the real verdict for each dangerous command class it covers, default first, produced by running each command through the shipped hook and guard (<code>npm run stops:generate</code>).</p>
 <p>The audience is narrow on purpose: a solo developer or small team running long, <strong>unattended</strong> coding-agent sessions (overnight runs, CI agents, background fleets) against a real repo and real infrastructure. You kick off a one-to-six-hour run, cannot watch every tool call, and are one bad run away from any of the four lines above.</p>
 <p><strong>Where DashClaw fits.</strong> Local runtime permission prompts serve the operator who is at the keyboard. DashClaw focuses on unattended work: remote and async approval, shared policy across supported runtimes, an auditable decision trail with signed evidence where issued, calibrated interruptions, and time-bounded liveness diagnostics for installed enforcement seams.</p>
 <h3 id="readme-the-loop-in-code">The loop in code</h3>
@@ -306,6 +306,10 @@ await claw.runGoverned(
 <pre><code class="language-bash">npx dashclaw up
 </code></pre>
 <p>One command provisions Postgres (Docker or embedded), generates secrets, mints your API key, applies migrations, starts on <code>:3000</code>, offers to wire Claude Code hooks, and opens your browser already signed in. No account required on the path to your first caught action.</p>
+<p>It ends with one: a simulated <code>git push --force origin main</code> waiting for your answer in the Approvals inbox. Allow or deny it. Nothing runs either way. For another one later, click <strong>Create a demo hold</strong> on <code>/setup</code> or on an empty <code>/approvals</code>.</p>
+<blockquote>
+<p><strong>Windows PowerShell says "running scripts is disabled on this system"?</strong> That is PowerShell's default on a new machine and it stops every <code>npx</code> command, not only this one. Run <code>npx.cmd dashclaw up</code> instead.</p>
+</blockquote>
 <details>
 <summary><strong>Deploy to the cloud, or try the hosted inbox first</strong></summary>
 
@@ -398,9 +402,10 @@ await claw.runGoverned(
 <p><strong>Coding-agent plugins (Claude Code, Codex, Hermes).</strong> One plugin source (<a href="https://github.com/ucsandman/DashClaw/blob/HEAD/plugins/dashclaw/"><code>plugins/dashclaw/</code></a>), three ecosystems. Each manifest ships the MCP config, the <code>dashclaw-governance</code> protocol skill, and a distinct <code>agent_id</code>.</p>
 <pre><code class="language-bash">npm i -g @dashclaw/cli
 dashclaw install claude                          # wires ~/.claude/settings.json, fresh installs default to enforce
-dashclaw install codex --project /path/to/repo   # wires manifest, hooks, AGENTS.md protocol
-bash scripts/install-hermes-plugin.sh            # macOS / Linux (.ps1 on Windows)
+dashclaw install codex --project /path/to/repo   # wires MCP server, hooks, AGENTS.md protocol
+bash scripts/install-hermes-plugin.sh --endpoint &lt;url&gt; --key &lt;oc_live_...&gt;   # from a clone (.ps1 on Windows)
 </code></pre>
+<p>The hooks run on Python 3.9 or newer. Without it, <code>dashclaw install claude</code> sets up a smaller checker written in Node: it holds the same calls, but records no tool output or token use.</p>
 <p>This repo is also a native Claude Code plugin marketplace — no CLI needed:</p>
 <pre><code class="language-bash">/plugin marketplace add ucsandman/DashClaw       # inside Claude Code
 /plugin install dashclaw@dashclaw                # MCP server + governance skill + hooks
@@ -411,7 +416,7 @@ bash scripts/install-hermes-plugin.sh            # macOS / Linux (.ps1 on Window
 <p><strong>OpenClaw.</strong> <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/packages/openclaw-plugin"><code>@dashclaw/openclaw-plugin</code></a> intercepts calls delivered through the gateway's installed <code>before_tool_call</code> hook, so those calls need no agent-initiated DashClaw tool. The CLI installs it, patches config, and writes the governance protocol into the resolved workspace's <code>AGENTS.md</code>. Embedded native tools need their own runtime hooks.</p>
 <pre><code class="language-bash">dashclaw install openclaw
 </code></pre>
-<p>Run it bare in a terminal and it walks you through everything you're missing: no DashClaw instance yet? it offers the hosted trial or a local install (<code>dashclaw up</code>) inline; no API key? it collects one; then it suggests a per-machine agent id (<code>&lt;hostname&gt;-openclaw</code>). With <code>--base-url</code>, <code>--api-key</code>, and <code>--agent-id</code> (or the matching env vars) it runs non-interactively. Full guide: <a href="https://www.dashclaw.io/guides/openclaw">dashclaw.io/guides/openclaw</a>.</p>
+<p>Run it bare in a terminal and it walks you through everything you're missing: no DashClaw instance yet? it offers the hosted trial or a local install (<code>dashclaw up</code>) inline; no API key? it collects one; then it suggests a per-machine agent id (<code>&lt;hostname&gt;-openclaw</code>). With <code>--base-url</code>, <code>--api-key</code>, and <code>--agent-id</code> (or the matching env vars) it runs non-interactively. OpenClaw 2026.9 asks a person to approve a plugin from npm, so a first install there needs a terminal; without one the command prints what to run and exits <code>1</code>. Full guide: <a href="https://www.dashclaw.io/guides/openclaw">dashclaw.io/guides/openclaw</a>.</p>
 <p><strong>MCP server (zero code).</strong> <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/mcp-server"><code>@dashclaw/mcp-server</code></a> exposes <strong>governance MCP tools</strong> across core governance, retrospection, identity, team tasks, and plans, plus read-only resources (<code>dashclaw://policies</code>, <code>dashclaw://agent/{agent_id}/history</code>, <code>dashclaw://status</code>).</p>
 <pre><code class="language-json">{ "mcpServers": { "dashclaw": { "command": "npx", "args": ["@dashclaw/mcp-server"],
   "env": { "DASHCLAW_URL": "https://your-dashclaw.vercel.app", "DASHCLAW_API_KEY": "oc_live_xxx" } } } }
@@ -425,7 +430,7 @@ bash scripts/install-hermes-plugin.sh            # macOS / Linux (.ps1 on Window
 <p>The protocol-1 diagram above shows the current execution path. Eight points define its scope:</p>
 <ol>
 <li><strong>Every action inside a mechanical integration's configured governance scope is evaluated against active policies before that integration releases it.</strong> Cooperative SDK, API, and ordinary MCP callers receive the same verdict but remain responsible for honoring it. Policies are declarative. The builder ships with pre-built safety switches (Deploy Gate, Risk Threshold, Rate Limiter, Evidence Required, Protected Path, Subagent Constraint, and others across the guard policy types), an AI generator, YAML import, and a pack gallery at <code>/policies/packs</code> — curated packs (spend, outbound comms, unattended overnight runs, prod infra, subagent fleets, and more), each previewable against your own action history before a one-click install.</li>
-<li><strong>The default pack is narrowly scoped.</strong> New self-hosted organizations receive the catastrophe pack. Its named rules hold protected-target destruction, force pushes, secret-file writes, and classified real-money purchases. Risk score alone does not trigger every hold, and ordinary project cleanup is not universally blocked. Review the <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/app/lib/guardrails/packs/catastrophe-only/policies.yml">actual rules</a> and your active Short List; additional policies can impose stricter decisions.</li>
+<li><strong>The default pack is narrowly scoped.</strong> New self-hosted organizations receive the catastrophe pack. Its named rules hold protected-target destruction, the loss of a whole project folder or database, force pushes, secret-file writes, and classified real-money purchases. Risk score alone does not trigger every hold, and ordinary project cleanup is not universally blocked. Review the <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/app/lib/guardrails/packs/catastrophe-only/policies.yml">actual rules</a> and your active Short List; additional policies can impose stricter decisions.</li>
 <li><strong>Sensitive actions require human approval, and the approval is one click.</strong> Approvals route to <code>/approvals</code>, the CLI, the mobile PWA at <code>/approve</code>, and any <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/approval-channels.md">approval channel</a> you configure. When one policy blows its interruption budget, per-action pings collapse into one flood banner with bulk-resolve. A repeat interruption can be retired at the card with "Allow, don't ask again", which writes a target-scoped, expiring, revocable grant rather than silencing anything. Pending approvals are never auto-resolved.</li>
 <li><strong>Decisions are recorded and outcome transitions are durable.</strong> A five-state finality machine distinguishes confirmed outcomes from <code>lost_confirmation</code>. Protocol-1 execution claims give one caller authority for one attempt, but they cannot prove whether an external effect completed after a response was lost. Unknown completion requires reconciliation or effect-specific idempotency before retry. Spec below and in <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/durable-execution-finality.md"><code>docs/architecture/durable-execution-finality.md</code></a>.</li>
 <li><strong>Interruption precision is calibrated, not guessed.</strong> A distribution-free controller (<a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/governance-core-theory.md"><code>/policies#calibration</code></a>, default preview) turns your approve/deny verdicts into a proven false-interruption bound. Shadow-first, then it loosens as well as tightens: below the calibrated threshold an approval request becomes a recorded warning instead, bounded by the riskiest action you have personally approved and retracted by a single deny. It never reaches <code>allow</code>, never touches a <code>block</code>, and never edits a policy — standing policy changes still route through human-ratified proposals.</li>

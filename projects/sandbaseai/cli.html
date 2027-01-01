@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>sandbaseai/cli — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports client setup, catalog searches,…">
+<meta name="description" content="SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports setup for 27 AI clients and lets…">
 <link rel="canonical" href="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:title" content="sandbaseai/cli — Hermes Atlas">
-<meta property="og:description" content="SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports client setup, catalog searches,…">
+<meta property="og:description" content="SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports setup for 27 AI clients and lets…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/sandbaseai/cli#software",
   "name": "cli",
-  "description": "SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports client setup, catalog searches, price inspection, and tracking runs from the terminal.",
+  "description": "SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports setup for 27 AI clients and lets users search a catalog of over 8,500 models and APIs, inspect prices, and track runs from the terminal.",
   "url": "https://hermesatlas.com/projects/sandbaseai/cli",
   "codeRepository": "https://github.com/sandbaseai/cli",
   "applicationCategory": "CommunicationApplication",
@@ -56,7 +56,7 @@
     "name": "sandbaseai",
     "url": "https://github.com/sandbaseai"
   },
-  "dateModified": "2026-12-31T02:46:34.000Z",
+  "dateModified": "2027-01-01T06:55:52.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-31</span>
+    <span><span class="meta-label">updated</span>2027-01-01</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports client setup, catalog searches, price inspection, and tracking runs from the terminal.</p>
+    <p class="summary-text">SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports setup for 27 AI clients and lets users search a catalog of over 8,500 models and APIs, inspect prices, and track runs from the terminal.</p>
     <ul class="summary-highlights">
-      <li>Connects AI clients through the Model Context Protocol.</li>
-      <li>Searches a catalog of models and APIs.</li>
-      <li>Can inspect pricing without running an API.</li>
+      <li>Connects supported AI clients through the Model Context Protocol.</li>
+      <li>Browse the catalog without installing the CLI or signing in.</li>
+      <li>Requires Node.js 20 or newer for local CLI and MCP setup.</li>
     </ul>
   </div>
 </section>
@@ -215,7 +215,7 @@
 </ul>
 <p>Connect your AI assistant to SandBase models and data APIs through the <a href="https://modelcontextprotocol.io">Model Context Protocol</a>. Search, work with social data, and generate media using one SandBase connection, without separate provider accounts.</p>
 <p>Building directly over HTTP instead of MCP? Start with the <a href="https://www.sandbase.ai/docs/getting-started/quickstart">SandBase API quickstart</a>
-or compare the unified <a href="https://blog.sandbase.ai/unified-ai-api-llm-image-video-2026/">LLM, image, and video API</a>
+or compare the unified <a href="https://www.sandbase.ai/blog/unified-ai-api-llm-image-video-2026/">LLM, image, and video API</a>
 with specialized model gateways.</p>
 <h3 id="readme-setup">Setup</h3>
 <p>Paste this into your agent and let it do the rest:</p>
@@ -287,9 +287,9 @@ calls as <code>free_api_quota</code>. Prices can change, so trust the live respo
 any example in this file.</p>
 <p>Visit the <a href="https://sandbaseai.github.io/cli/">official SandBase CLI project page</a> for a compact overview.
 For a security-focused walkthrough of client detection, MCP tools, and rollback,
-read the <a href="https://blog.sandbase.ai/sandbase-cli-mcp-bridge-25-ai-clients/">25-client SandBase CLI setup guide</a>.
+read the <a href="https://www.sandbase.ai/blog/sandbase-cli-mcp-bridge-25-ai-clients/">25-client SandBase CLI setup guide</a>.
 AI agents and automated installers can use the concise
-<a href="https://github.com/sandbaseai/cli/blob/HEAD/llms-install.md"><code>llms-install.md</code></a> instructions.</p>
+<a href="https://github.com/sandbaseai/cli/blob/main/llms-install.md"><code>llms-install.md</code></a> instructions.</p>
 <h3 id="readme-sandbase-open-source-stack">SandBase Open-Source Stack</h3>
 <ul>
 <li><strong><a href="https://github.com/sandbaseai/sandbase-harness">SandBase Harness</a></strong> — self-hosted agent runtime with persistent sessions, sandbox isolation, approvals, audit, and replay.</li>
@@ -476,15 +476,38 @@ Skill, and local credential while retaining the shared bridge for other clients:
 sandbase inspect sandbase_twitter_web_search_timeline
 </code></pre>
 <p>Discovery and inspection do not start billable work. Review the inputs and current price before using <code>sandbase run</code>. Upgrade through the same method you installed with: npm users can repeat the <a href="#readme-setup">npm install command</a>; Homebrew users run <code>brew update</code>, then <code>brew upgrade sandbaseai/tap/sandbaseai-cli</code>. Avoid mixing both installation methods. <a href="https://sandbaseai.github.io/cli/#upgrade">Still seeing an older version after upgrading?</a></p>
-<p>After upgrading, run <code>sandbase setup</code> and <code>sandbase doctor --client &lt;client-id&gt;</code>, then restart your AI client or open a new session. Complete any requested sign-in in your browser. Without a local AI client, obtain an <a href="https://www.sandbase.ai/console/keys">API key</a>, supply it as <code>SANDBASE_API_KEY</code>, and use terminal commands directly. Keep the run ID for async work and resume with <code>sandbase runs get -r &lt;run_id&gt; -w</code> instead of submitting it again.</p>
+<p>After upgrading, run <code>sandbase setup</code> and check your client (for Codex, use <code>sandbase doctor --client codex</code>), then restart your AI client or open a new session. Complete any requested sign-in in your browser. Without a local AI client, obtain an <a href="https://www.sandbase.ai/console/keys">API key</a>, supply it as <code>SANDBASE_API_KEY</code>, and use terminal commands directly. Keep the run ID for async work and resume with <code>sandbase runs get -r &lt;run_id&gt; -w</code> instead of submitting it again.</p>
 <h3 id="readme-commands">Commands</h3>
 <h4 id="readme-cli-commands">CLI Commands</h4>
-<pre><code class="language-sh">sandbase connect [--client &lt;name&gt;]    # Authorize + configure
-sandbase setup                        # After upgrading: refresh the local bridge + Skill, test connectivity
-sandbase doctor [--client &lt;name&gt;]     # Local checks plus one real round trip to SandBase
-sandbase unregister [--client &lt;name&gt;] # Remove configuration
-sandbase catalog --json               # List all supported clients
-</code></pre>
+<p>Run one command at a time. Replace <code>codex</code> with your client ID from the catalog.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>List all supported clients</td>
+<td><code>sandbase catalog --json</code></td>
+</tr>
+<tr>
+<td>Authorize + configure</td>
+<td><code>sandbase connect --client codex</code></td>
+</tr>
+<tr>
+<td>Check local settings and connectivity to SandBase</td>
+<td><code>sandbase doctor --client codex</code></td>
+</tr>
+<tr>
+<td>After upgrading: refresh the local bridge + Skill, test connectivity</td>
+<td><code>sandbase setup</code></td>
+</tr>
+<tr>
+<td>Disconnect only if you want to remove the SandBase entry</td>
+<td><code>sandbase unregister --client codex</code></td>
+</tr>
+</tbody></table>
 <h4 id="readme-agent-commands-shell-transport-same-capabilities-as-the-mcp-tools">Agent Commands (shell transport, same capabilities as the MCP tools)</h4>
 <p>Agents without MCP, or with a broken MCP session, use the same catalog from a shell. Credentials come from <code>connect</code> automatically (or <code>SANDBASE_API_KEY</code> / <code>sandbase keys add -k -</code>).</p>
 <h5 id="readme-search-and-inspect-without-starting-a-run">Search and inspect without starting a run</h5>
@@ -569,7 +592,7 @@ console.log({ remaining: q.remaining, daily_limit: q.daily_limit, resets_at: q.r
 <li><strong>Restricted file permissions</strong> — Credentials stored with <code>0600</code></li>
 <li><strong>Ownership-aware updates</strong> — Existing JSONC comments and user-managed MCP entries are preserved</li>
 <li><strong>Exact rollback</strong> — On failure or <code>unregister</code>, only configuration owned by SandBase is removed</li>
-<li><strong>Revoke anytime</strong> — One click in the <a href="https://sandbase.ai/console/keys">SandBase Dashboard</a></li>
+<li><strong>Revoke anytime</strong> — One click in the <a href="https://www.sandbase.ai/console/keys">SandBase Dashboard</a></li>
 </ul>
 <hr>
 <h3 id="readme-get-started">Get Started</h3>
@@ -581,10 +604,10 @@ console.log({ remaining: q.remaining, daily_limit: q.daily_limit, resets_at: q.r
 <li><a href="https://sandbase.ai">SandBase Platform</a></li>
 <li><a href="https://www.sandbase.ai/docs/">Documentation</a></li>
 <li><a href="https://www.sandbase.ai/docs/setup/">CLI setup guide</a></li>
-<li>CLI deep dive: <a href="https://blog.sandbase.ai/sandbase-cli-mcp-bridge-25-ai-clients/">English</a> · <a href="https://blog.sandbase.ai/zh-CN/sandbase-cli-mcp-bridge-25-ai-clients/">中文</a></li>
+<li>CLI deep dive: <a href="https://www.sandbase.ai/blog/sandbase-cli-mcp-bridge-25-ai-clients/">English</a> · <a href="https://www.sandbase.ai/blog/zh-CN/sandbase-cli-mcp-bridge-25-ai-clients/">中文</a></li>
 <li>Client guides: <a href="https://www.sandbase.ai/guides/mcp-claude">Claude Code</a> · <a href="https://www.sandbase.ai/guides/mcp-codex">Codex</a> · <a href="https://www.sandbase.ai/guides/mcp-cursor">Cursor</a></li>
 <li><a href="https://www.npmjs.com/package/@sandbaseai/cli">npm Package</a></li>
-<li><a href="https://sandbase.ai/console">Dashboard</a></li>
+<li><a href="https://www.sandbase.ai/console">Dashboard</a></li>
 </ul>
 <h3 id="readme-adding-a-client">Adding a client</h3>
 <p><a href="https://github.com/sandbaseai/cli/issues/new?template=feature-request.yml">Request a client</a> with a link to its MCP configuration docs, or <a href="https://github.com/sandbaseai/cli/blob/main/CONTRIBUTING.md#adding-a-client">follow the adapter checklist</a> to contribute support. For model or API requests, use the <a href="https://github.com/sandbaseai/sandbase/issues/new?template=capability-request.yml">SandBase catalog</a>.</p>
