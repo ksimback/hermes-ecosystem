@@ -582,7 +582,7 @@ Description
 
 `/api/sessions`
 
-List sessions (paginated — `limit`, `offset`, `source`, `include_children`). Each row carries the shared read state: `unread` and the `last_read_at` watermark (`null` = never tracked, read; `0` = marked unread), the watermark the Dashboard and Desktop read
+List sessions (paginated — `limit`, `offset`, `source`, `include_children`). Leaves out `oneshot`, `kanban` and `tool` sessions unless `source` or `title` is given or `include_internal=1` asks for every source. A one-shot run you pinned, titled or continued stays listed. Each row carries the shared read state: `unread` and the `last_read_at` watermark (`null` = never tracked, read; `0` = marked unread), the watermark the Dashboard and Desktop read
 
 `POST`
 

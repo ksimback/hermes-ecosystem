@@ -6,7 +6,7 @@ Every local client (classic CLI, Ink TUI, Desktop, ACP) attaches to the one gate
 
 **Gateway (`slash.exec`)**: `read` = the real handler runs for a local session (proved by `tests/gateway/test_session_read_commands.py`); `control` = admission-fenced write (`/approve` `/deny` resolve this session's waiting approval, `tests/gateway/test_session_approval_commands.py`); `refused`. **Notes**: `per-session setting (gateway handler)` = the messaging handler runs and applies the setting to this local session (its next turn and `config.get`), saving config.yaml only where the handler does; `client-local (cli_only)` commands are terminal/UI features of a client.
 
-91 registry commands: 26 control, 18 read, 47 refused.
+92 registry commands: 26 control, 18 read, 48 refused.
 
 Command
 
@@ -516,6 +516,20 @@ slash.exec
 
 slash.exec
 
+`/mail`
+
+refused
+
+HermesCLI.\_handle\_mail\_command
+
+local
+
+unavailable: settings
+
+slash.exec: refused
+
+client-local (cli\_only)
+
 `/mcp`
 
 refused
@@ -810,7 +824,7 @@ messaging-only: unknown command
 
 slash.exec: refused
 
-unavailable: messaging
+action: restart
 
 slash.exec: refused
 

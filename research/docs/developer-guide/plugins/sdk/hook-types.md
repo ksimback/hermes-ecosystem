@@ -133,6 +133,7 @@ ApiReceived(
     assistant_content_chars: int,
     assistant_tool_call_count: int,
     moa_references: Json = None,
+    moa_aggregator: Arguments | None = None,
 )
 ```
 
@@ -281,6 +282,8 @@ See [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
 ## Attempt
 
 A model attempt. Only local model routes expose a base URL, without query or fragment.
+
+A value JSON has no form for is replaced, so one image never costs the event: bytes by their size (`"<1024 bytes>"`), a decimal by a float, NaN and infinity by None, any other object by its type (`"<Path>"`).
 
 `from hermes_sdk.hooks import Attempt`
 

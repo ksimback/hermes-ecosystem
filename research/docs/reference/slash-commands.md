@@ -48,9 +48,9 @@ Clear screen and start a new session
 
 Show conversation history (respects `/timestamps`)
 
-`/save <json|md|html> [filename] [redact]`
+`/save <json|md|html> [filename] [redact] [overwrite]`
 
-Export the current session as a JSON snapshot, a Markdown transcript, or a standalone HTML page (`markdown` and `snapshot` are accepted aliases). `redact` scrubs API keys, tokens, and credentials before writing and always comes last, after the optional filename: `/save md notes.md redact`. The file is written on your machine, even when the session runs on a remote machine (an older Hermes there without `session.export` can only save default-named JSON on its own host). CLI and TUI: `filename` resolves against the current directory, otherwise the file is auto-named under `~/.hermes/sessions/saved/`. Desktop opens a save dialog (pre-filled with `filename` when given). A bare `/save` prints usage in the classic CLI and saves JSON in the TUI and Desktop.
+Export the current session as a JSON snapshot, a Markdown transcript, or a standalone HTML page (`markdown` and `snapshot` are accepted aliases). `redact` scrubs API keys, tokens, and credentials before writing; it and `overwrite` always come last, after the optional filename: `/save md notes.md redact`. The file is written on your machine, even when the session runs on a remote machine (an older Hermes there without `session.export` can only save default-named JSON on its own host). CLI and TUI: `filename` resolves against the current directory, otherwise the file is auto-named under `~/.hermes/sessions/saved/`. An existing file is never replaced silently: the export is saved beside it as `notes-2.md`, `notes-3.md`, … and the reply says so; add `overwrite` to replace it. Desktop opens a save dialog (pre-filled with `filename` when given) that asks before replacing a file. A bare `/save` prints usage in the classic CLI and saves JSON in the TUI and Desktop.
 
 `/prompt` (alias: `/compose`)
 
@@ -82,7 +82,7 @@ List or restore filesystem checkpoints (usage: /rollback \[number\])
 
 `/diff [staged|all|session] [--stat] [path...]`
 
-Show git changes in the working directory. Default: unstaged changes plus untracked files. `staged` shows what's staged for commit, `all` everything since HEAD, and `session` the cumulative diff of everything Hermes changed here (from the earliest retained checkpoint baseline — requires checkpoints to be enabled; complements `/rollback diff <N>`). `--stat` prints just the changed-file summary; path arguments restrict the diff.
+Show git changes in the working directory. Default: staged changes first, then unstaged changes plus untracked files. `staged` shows only what's staged for commit, `all` everything since HEAD, and `session` the cumulative diff of everything Hermes changed here (from the earliest retained checkpoint baseline — requires checkpoints to be enabled; complements `/rollback diff <N>`). `--stat` prints just the changed-file summary; path arguments restrict the diff.
 
 `/backup`
 
@@ -323,6 +323,10 @@ Drive the multi-agent, multi-project collaboration board without leaving chat. F
 `/connectors`
 
 TUI-only. Open the connector accounts list: one row per account, `app · name · status`. Keys: ↑/↓ select, `r` rename (inline input; Enter saves, Esc cancels), `a` add another account (pick the app, enter a name, then open the link), `c` reconnect the selected account (offered only when it needs repair: failed, expired, revoked or inactive), `x` remove (asks to confirm), Tab show or hide retired accounts, Esc or `q` close. See [Multiple connector accounts](/docs/user-guide/features/tool-gateway#multiple-connector-accounts).
+
+`/mail`
+
+Open Hermes Mail (`status`, `claim <handle>`, `calendar [--rotate]`, or the interactive menu/overlay). Manage your permanent Hermes Mail address, pending draft approvals, held mail, outbound mode, trusted senders (OTP), and calendar subscription links directly in CLI, TUI, or Desktop. Passing `calendar --rotate` replaces the private calendar subscription token and invalidates the previous link.
 
 `/reload [mcp|skills]`
 
@@ -612,7 +616,7 @@ List or restore filesystem checkpoints.
 
 `/diff [staged|all|session] [--stat]`
 
-Show git changes in the working directory (fenced and truncated to platform message limits). `session` shows the cumulative diff of everything Hermes changed; `--stat` shows just the summary.
+Show git changes in the working directory: staged changes first, then unstaged and untracked ones (fenced and truncated to platform message limits). `staged` shows only the staged changes; `session` shows the cumulative diff of everything Hermes changed; `--stat` shows just the summary.
 
 `/bg <prompt>`
 
@@ -744,7 +748,7 @@ Update Hermes Agent to the latest version.
 
 `/restart`
 
-Gracefully restart the gateway after draining active runs. When the gateway comes back online, it sends a confirmation to the requester's chat/thread.
+Gracefully restart the gateway after draining active runs. When the gateway comes back online, it sends a confirmation to the requester's chat/thread. In a direct message, `restart gateway`, `restart the gateway`, `restart hermes gateway` or `restart hermes` as the whole message (with or without `please`) does the same. Desktop and the Webapp take `/restart` and the same phrases too; see [Restart Hermes from a chat](/docs/user-guide/desktop#restart-hermes-from-a-chat).
 
 `/debug [upload|local]`
 
@@ -764,7 +768,7 @@ Invoke any installed skill by name.
 -   `/skills` is **CLI-only for search/browse/install**; its write-approval review subcommands (`pending`, `approve`, `reject`, `diff`, `approval`) also work on messaging platforms when `skills.write_approval` is on. `/memory` works on **both** surfaces.
 -   `/verbose` is **CLI-only by default**, but can be enabled for messaging platforms by setting `display.tool_progress_command: true` in `config.yaml`. When enabled, it cycles the `display.tool_progress` mode and saves to config.
 -   `/verbose focus` and the `/verbose` modes share one suppression path (`display.tool_progress`), so they can never contradict each other: `/verbose focus on` pins tool progress to `off` and stashes your mode under `display.focus_saved_tool_progress`; `/verbose focus off` restores it; cycling `/verbose` while focus is on takes the mode back and clears the focus badge. Focus view is display-only — it never changes conversation history, the system prompt, or anything sent to the model, so it has zero prompt-cache impact.
--   `/sethome`, `/restart`, `/approve`, `/deny`, `/topic`, `/mute`, and `/start` are **messaging-only** commands. Typed in the CLI, they answer that they run in messaging chats instead of suggesting a different command. The TUI and Desktop do not offer them, except `/approve` and `/deny` (they answer a pending approval there too).
+-   `/sethome`, `/restart`, `/approve`, `/deny`, `/topic`, `/mute`, and `/start` are **messaging-only** commands. Typed in the CLI, they answer that they run in messaging chats instead of suggesting a different command. The TUI and Desktop do not offer them, except `/approve` and `/deny` (they answer a pending approval there too). Desktop also runs a typed `/restart`, without listing it in the `/` menu.
 -   `/discard` works in the CLI (`/discard <admission_id>`) and in messaging chats (bare `/discard`).
 -   The TUI and Desktop offer only the commands they run. The TUI does not suggest the classic-CLI-only `/handoff`, `/worktree`, `/backup`, `/pet hatch` or `/palette`; Desktop does not offer `/prompt`, `/statusbar battery`, `/verbose focus`, `/tools` or `/billing upgrade` (Settings shows the plan).
 -   `/status`, `/version`, `/whoami`, `/bg`, `/btw`, `/queue`, `/steer`, `/voice`, `/reload mcp`, `/reload skills`, `/rollback`, `/diff`, `/debug`, `/fast`, `/approvals`, `/busy`, `/footer`, `/curator`, `/kanban`, `/billing`, `/login`, `/suggestions`, `/blueprint`, `/learn`, `/init`, `/resume`, `/loop`, `/pause`, and `/yolo` work in **both** the CLI and the messaging gateway.

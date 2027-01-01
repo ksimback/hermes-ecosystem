@@ -424,7 +424,9 @@ This is the answer to "the agent saved a wrong assumption about me": set `write_
 
 The gate covers writes made through the `memory` tool. It is not a file-system lock: in a foreground turn the generic file tools (`write_file`, `patch`) and the terminal can still edit `MEMORY.md` / `USER.md` directly. The background review cannot by default: its tool whitelist denies those write tools, so its saves reach the gate unless you name one in `auxiliary.background_review.extra_tools` (see [below](#allowing-a-narrowly-scoped-extra-review-tool-extra_tools)).
 
-A staged `patch` or `remove` (the background review stages these even with the gate off) records the full entry it targets, and `/memory pending` shows it. Approval applies to exactly that entry: if it changed after the write was staged, the write is refused and stays pending for you to reject. A `replace`/`patch`/`remove` staged before this pinning existed has no verifiable target and is refused too: reject it and recreate the change. `/memory approve` lists the full text of every entry it overwrote or removed.
+A staged `patch` or `remove` (the background review stages these even with the gate off) records the full entry it targets, and `/memory pending` shows it. Approval applies to exactly that entry: if it changed after the write was staged, the write is refused and stays pending for you to reject. A `replace`/`patch`/`remove` staged before this pinning existed has no verifiable target and is refused too: reject it and recreate the change.
+
+`/memory approve` starts with a summary: how many writes were applied, each store's size before and after against its limit, and how many writes still wait. Below it is the full old text of every entry it patched, overwrote or removed. Hermes does not save that text anywhere else.
 
 ## Background review notifications (`display.memory_notifications`)
 

@@ -2860,7 +2860,7 @@ Streaming socket read timeout in seconds (default: `120`). Auto-increased to `HE
 
 `HERMES_STREAM_STALE_TIMEOUT`
 
-Stale stream detection timeout in seconds (default: `180`). Auto-disabled for local providers. Triggers connection kill if no chunks arrive within this window.
+Stale stream detection timeout in seconds (default: `180`). Auto-disabled for local providers. Triggers connection kill if no chunks arrive within this window. When unset, the default waits four times as long while the server sends keep-alive pings; a value you set is used as is.
 
 `HERMES_LOCAL_STREAM_STALE_TIMEOUT`
 

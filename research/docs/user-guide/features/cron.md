@@ -537,7 +537,9 @@ The same protection covers a narrower storage outage: if a turn fails closed bec
 
 Jobs with a pre-run `script` are never re-run this way: the script already ran before the failure and may have consumed its trigger (for example deleted a readiness file), so a re-run could see `wakeAgent: false` and report a silent success that did none of the work. The same goes for monitor jobs (`monitor_script` / `monitor_url`), which record the changed output before the agent runs, so a re-run would see "no change" and stay silent, and for manual run-nows (`cronjob run`, dashboard Run), whose one-off prompt is used up by the failed run and whose pending scheduled slot must stay in place. Their failure alerts as usual.
 
-While a re-run is pending, the interim failure notice is suppressed — you get the real result when a re-run succeeds, or a normal failure alert once the ladder is exhausted. Any run that gets past the transient gate (success or failure) resets the ladder. One-shot jobs are excluded: their dispatch accounting is at-most-times and a consumed dispatch is never resurrected. Retries never fire past the schedule's own next occurrence when that comes sooner.
+A one-time job gets the same 5, 15 and 30 minute re-runs when the provider was down, but only if it may run late (`--catch-up on`), and only for that cause. Any other one-time job fails once and alerts. A run in which the model replied even once is never repeated, so the task is not done twice.
+
+While a re-run is pending, the interim failure notice is suppressed — you get the real result when a re-run succeeds, or a normal failure alert once the ladder is exhausted. Any run that gets past the transient gate (success or failure) resets the ladder. Retries never fire past the schedule's own next occurrence when that comes sooner.
 
 ```
 cron:

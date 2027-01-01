@@ -652,7 +652,7 @@ Observer
 
 After normalized provider success; return ignored.
 
-`task_id`, `turn_id`, `api_request_id`, `session_id`, `platform`, `model`, `provider`, `base_url`, `api_mode`, `api_call_count`, `api_duration`, `started_at`, `ended_at`, `finish_reason`, `message_count`, `response_model`, `response`, `usage`, `assistant_message`, `assistant_content_chars`, `assistant_tool_call_count`
+`task_id`, `turn_id`, `api_request_id`, `session_id`, `platform`, `model`, `provider`, `base_url`, `api_mode`, `api_call_count`, `api_duration`, `started_at`, `ended_at`, `finish_reason`, `message_count`, `response_model`, `response`, `usage`, `assistant_message`, `assistant_content_chars`, `assistant_tool_call_count`, `moa_references`, `moa_aggregator`
 
 Sanitized `response` is available, but raw normalized `assistant_message` may contain model/user content; `usage` is accounting data.
 
@@ -3530,6 +3530,8 @@ Fires for each provider attempt immediately before sending it. This is observer-
 #### `post_api_request`
 
 Fires after a provider response has been normalized successfully. This is observer-only. Prefer the sanitized `response`; `assistant_message` is the raw normalized message, and `usage` contains accounting data.
+
+On a [Mixture of Agents](/docs/user-guide/features/mixture-of-agents) turn, `provider` is `moa` and `model` is the preset. `moa_aggregator` holds the `provider` and `model` that wrote the response, and `moa_references` one record per advisor with its `provider`, `model`, `usage` and `cost_usd`. A later request that reuses the same advice repeats those records. Both fields are `None` on other turns. The same calls also fire [`post_auxiliary_call`](#pre_auxiliary_call--post_auxiliary_call) as `moa_aggregator` and `moa_reference`, so a plugin that adds up spend from both hooks must count them once.
 
 #### `api_request_error`
 

@@ -133,7 +133,7 @@ Copy `config.yaml`, `.env`, `SOUL.md`, skills, the curated `memories/MEMORY.md` 
 
 `--clone-all`
 
-Copy everything (config, memories, skills, plugins) from the current agent. Excludes per-agent history: sessions, `state.db`, backups, state-snapshots, checkpoints — and cron jobs, which stay bound to the source agent (a clone that inherited them would fire every job twice). When the source is the default agent, the machine-scoped local-model trees (`models/`, `runtimes/`, `node/`) are also skipped — the same trees `hermes backup` excludes — and so are the host's own `portal-recovery/` and `lost+found/` at the root of `~/.hermes` (Hermes Cloud's recovery snapshots and the volume's `lost+found/`, often unreadable by the agent).
+Copy everything (config, memories, skills, plugins) from the current agent. Excludes per-agent history: sessions, `state.db`, backups, state-snapshots, checkpoints — and cron jobs, which stay bound to the source agent (a clone that inherited them would fire every job twice). When the source is the default agent, the machine-scoped local-model trees (`models/`, `runtimes/`, `node/`) are also skipped — the same trees `hermes backup` excludes — and so are the host's own `portal-recovery/` and `lost+found/` at the root of `~/.hermes` (Hermes Cloud's recovery snapshots and the volume's `lost+found/`, often unreadable by the agent). `shared-plugin-data/` is skipped too, because every agent already uses the one copy at the root.
 
 `--clone-from <profile>`
 
@@ -369,6 +369,8 @@ hermes profile rename mybot assistant
 ```
 
 The rename also migrates the agent's persisted session/routing identity — session keys (`agent:<old>:*`), `sessions.profile_name`, heartbeats, and routing/delivery rows — to the new name. A live multiplexed gateway owns that migration (it holds the routing index in memory), so when it is running the CLI delegates to it. Checkpoint (`/rollback`) history of workspaces that live inside the agent directory is rekeyed to their new path as well, so it stays reachable after the rename; `hermes profile migrate-identity` retries that step too if it was reported as failed.
+
+The agent keeps its seat in the group chats of every agent of the installation, with its tag, its memory of the group and its pending work. An agent you create later under the old name is a new one: it gets none of them. A group that still has the seat of a deleted agent with the new name stays as it is, and the command names it: remove that seat in Manage members, then run `hermes profile migrate-identity <old-name> <new-name>`. The same command finishes the move when `hosted_rooms.profiles` already maps the new name to another home (the rename never overwrites that entry; change or remove it first) or when a running gateway could not make it. Group chats left with the old name by a rename made before this version are repaired when the gateway starts, if no agent has that name now and only one agent had it before.
 
 ## `hermes profile migrate-identity`
 

@@ -84,9 +84,18 @@ A `PluginAdapter` for transports that render approval and clarify buttons.
 ```
 class CardAdapter(PluginAdapter):
     opus_voice = False
+    webhook_endpoint: Callable[[], WebhookEndpoint | None] | None = None
 ```
 
 See [`PluginAdapter`](/docs/developer-guide/plugins/sdk/platform#plugin-adapter).
+
+### CardAdapter.group\_access\_grant
+
+What the user's settings list by name: `"sender"` (this person in this group), `"chat"` (this group) or None. Answer from the live settings; an `open` policy, a wildcard or a blocklist names no one. The gateway admits `"sender"`, and `"chat"` while no user allowlist is set.
+
+```
+CardAdapter.group_access_grant(source: Any) -> Optional[str]
+```
 
 ### CardAdapter.connect
 
@@ -629,11 +638,14 @@ PlatformTraits(
     thread_reply_anchor: bool = False,
     opus_voice: bool = False,
     listen_port: tuple[str, int] | None = None,
+    webhook: WebhookSpec | None = None,
     supports_code_blocks: bool = False,
     serial_receive_loop: bool = False,
     serves_profile_prefix: bool = False,
 )
 ```
+
+See [`WebhookSpec`](/docs/developer-guide/plugins/sdk/platform#webhook-spec).
 
 ## PluginAdapter
 
@@ -647,10 +659,24 @@ PluginAdapter(config: PlatformConfig, platform: Platform, transport: PlatformAda
 
 See [`Platform`](/docs/developer-guide/plugins/sdk/platform#platform), [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
 
+### PluginAdapter.group\_access\_grant
+
+What the user's settings list by name: `"sender"` (this person in this group), `"chat"` (this group) or None. Answer from the live settings; an `open` policy, a wildcard or a blocklist names no one. The gateway admits `"sender"`, and `"chat"` while no user allowlist is set.
+
+```
+PluginAdapter.group_access_grant(source: Any) -> Optional[str]
+```
+
 ### PluginAdapter.opus\_voice
 
 ```
 PluginAdapter.opus_voice = False
+```
+
+### PluginAdapter.webhook\_endpoint
+
+```
+PluginAdapter.webhook_endpoint: Callable[[], WebhookEndpoint | None] | None = None
 ```
 
 ### PluginAdapter.connect
@@ -1126,6 +1152,104 @@ Close the stream. `error` is set when synthesis failed.
 ```
 VoiceTransport.end_voice(stream_id: str, *, interrupted: bool, error: str | None) -> None
 ```
+
+## WebhookRequest
+
+One POST to the platform's webhook. Nobody has checked who sent it.
+
+`from hermes_sdk.platform import WebhookRequest`
+
+```
+WebhookRequest(
+    path: str,
+    headers: Mapping[str, str],
+    body: bytes,
+    remote: str | None = None,
+)
+```
+
+## WebhookSpec
+
+An HTTP endpoint that Hermes opens for the transport, which must implement `WebhookTransport`.
+
+Hermes accepts POST requests on one path and passes them on unchecked: the transport verifies each one. The host and path come from the platform's `extra` settings under `host_key` and `path_key`, the port from `PlatformTraits.listen_port`. `Platform.seed` can fill all three from the environment. An unset or empty setting uses its default.
+
+When one gateway serves several profiles, only the default profile opens the port. The others receive their webhooks at `/p/<profile><path>` on the default profile's API server or webhook listener, and `connect` fails when another platform of that profile already uses the path. Paths that listener serves itself, such as `/v1/...` and `/webhooks/...`, stay with it.
+
+Only plugins bundled with Hermes and official or verified catalog plugins installed at the reviewed version may declare one. Any other plugin that does fails to load.
+
+`from hermes_sdk.platform import WebhookSpec`
+
+```
+WebhookSpec(
+    *,
+    host_key: str,
+    path_key: str,
+    default_path: str,
+    default_host: str = '127.0.0.1',
+    max_body_bytes: int = 1024 * 1024,
+)
+```
+
+## WebhookTransport
+
+Receives its messages as webhooks on an endpoint that Hermes opens. Needs `PlatformTraits.webhook`.
+
+`from hermes_sdk.platform import WebhookTransport`
+
+```
+class WebhookTransport(PlatformAdapter, Protocol): ...
+```
+
+See [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
+
+### WebhookTransport.connect
+
+Open the connection and start listening. Return whether it succeeded.
+
+```
+WebhookTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_reconnect: bool) -> bool
+```
+
+See [`Dispatch`](/docs/developer-guide/plugins/sdk/platform#dispatch), [`ReportFailure`](/docs/developer-guide/plugins/sdk/platform#report-failure).
+
+### WebhookTransport.disconnect
+
+Stop listening and close the connection.
+
+```
+WebhookTransport.disconnect() -> None
+```
+
+### WebhookTransport.send
+
+Deliver one message and return its receipt.
+
+```
+WebhookTransport.send(message: Outbound) -> Receipt
+```
+
+See [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
+
+### WebhookTransport.get\_chat\_info
+
+Look up a chat's name and kind.
+
+```
+WebhookTransport.get_chat_info(chat_id: str) -> ChatInfo
+```
+
+See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
+
+### WebhookTransport.webhook
+
+Answer one request. Check its signature or token first: Hermes does not.
+
+```
+WebhookTransport.webhook(request: WebhookRequest) -> RouteResponse
+```
+
+See [`WebhookRequest`](/docs/developer-guide/plugins/sdk/platform#webhook-request), [`RouteResponse`](/docs/developer-guide/plugins/sdk/platform#route-response).
 
 ## button\_data
 

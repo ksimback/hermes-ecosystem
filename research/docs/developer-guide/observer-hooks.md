@@ -248,6 +248,7 @@ After that attempt returns or raises (`error` set on failure).
 -   `api_duration`, `started_at`, `ended_at`
 -   `finish_reason`, `message_count`, `response_model`
 -   `usage`
+-   `moa_references`, `moa_aggregator` (a Mixture of Agents turn's advisors and the model that answered)
 -   `assistant_content_chars`, `assistant_tool_call_count`
 -   sanitized response payload: `response`
 -   compatibility object: `assistant_message`
@@ -405,6 +406,8 @@ Observer payloads are designed for telemetry consumers, not raw object access. N
 Sanitization converts provider objects to JSON-compatible structures, bounds large payloads, redacts sensitive keys, and avoids exposing raw response objects in sanitized fields.
 
 Legacy compatibility fields such as `request_messages`, `conversation_history`, and `assistant_message` may still be present for existing plugins. New observability consumers should prefer the sanitized payloads.
+
+For a [`hermes_sdk` plugin](/docs/developer-guide/plugins/sdk/hooks), the raw fields of API request and auxiliary call events are plain JSON. A value JSON has no form for is replaced instead of losing the event: bytes, such as an image in a Bedrock Converse request, by their size (`"<1024 bytes>"`), a decimal by a float, NaN and infinity by `None`, and any other object by its type (`"<Path>"`). `assistant_message["reasoning"]` holds the reply's readable reasoning, or `None`, without signatures or encrypted reasoning. Middleware still refuses a request it cannot represent.
 
 ## Performance
 

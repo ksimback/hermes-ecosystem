@@ -441,7 +441,7 @@ An `aiohttp.ClientSession` that validates the address of every direct connection
 
 Own DM/group policy (`dm_policy` / `group_policy` / allowlists)
 
-`from gateway.platforms.access_policy_mixin import OwnAccessPolicyMixin`
+`from gateway.platforms.access_policy_mixin import OwnAccessPolicyMixin`. An adapter with other per-chat rules overrides `group_access_grant(source)` and returns `"sender"` (the settings list this person for this group), `"chat"` (they list this group) or `None`; never answer for an open policy, or strangers get in
 
 Resolve an approval from a native button
 

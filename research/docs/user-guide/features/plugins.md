@@ -1357,7 +1357,7 @@ This plugin API does not expose a public HTTP endpoint or CLI command for extern
 
 Legacy native API
 
-The `ctx.*` and `hermes_cli.plugin_session` calls in this section are deprecated for Python plugins. Use [`ctx.session`](/docs/developer-guide/plugins/sdk/services#session-service), which has the working directory, surface, source, turn client, viewers and fork origin; start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). The SDK does not cover `active_clients()` yet: [ask for a seam](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk) if you need it. Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use them. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
+The `ctx.*` and `hermes_cli.plugin_session` calls in this section are deprecated for Python plugins. Use [`ctx.session`](/docs/developer-guide/plugins/sdk/services#session-service), which has the working directory, surface, source, turn client, viewers, active clients and fork origin; start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). [`ctx.session.active_clients`](/docs/developer-guide/plugins/sdk/services#session-service-active-clients) replaces `ctx.active_clients()` for bundled plugins and catalog installs at tier verified or official; it leaves out client names and connection IDs. Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use them. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
 
 Hooks, tools and injected turns of every chat and every local session (CLI, TUI, Desktop) run in the one gateway process, not in the client you launched. Some process-level habits from the classic CLI do not carry over:
 
