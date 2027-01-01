@@ -45,7 +45,7 @@ The same row under the goal bar.
 
 Desktop
 
-The loop card above the composer: `Loop active · 2 runs · next 00:04:12`, counting every second.
+The loop card above the composer: `Loop active · 2 runs · next 00:04:12`, counting every second. Pause (or Resume) and Stop are buttons on the card.
 
 Loop a slash command just as easily:
 

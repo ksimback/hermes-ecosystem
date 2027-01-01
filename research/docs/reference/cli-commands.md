@@ -3907,6 +3907,10 @@ Install an agent distribution from a git URL or local directory.
 
 Re-pull a distribution; preserves user data (memories, sessions, auth).
 
+`validate <path> [--catalog-entry FILE] [--json]`
+
+Check an agent package before submitting it to the Marketplace.
+
 `info <name>`
 
 Show an agent's distribution manifest (version, requirements, source).

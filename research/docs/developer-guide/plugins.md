@@ -988,6 +988,12 @@ str
 
 A top-level `config.yaml` section your plugin's settings used to live in. It must equal the plugin's `name` and cannot be a section Hermes or a bundled plugin owns; anything else makes the manifest invalid. `get_config` falls back to it after `plugins.entries.<id>` and `plugins.<id>`; `set_config` never writes there.
 
+`owner_secret_opt_out`
+
+str
+
+A `bool` key of your `config_schema` that keeps the launch profile's values from other profiles. A model provider needs it to call `ModelServices.owner_secret`, which returns nothing while an install owner has the setting on.
+
 `license`
 
 str

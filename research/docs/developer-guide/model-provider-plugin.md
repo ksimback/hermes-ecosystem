@@ -1536,7 +1536,7 @@ Raise `hermes_cli.auth_constants.AuthError(..., relogin_required=True)` (or with
 
 Concurrency
 
-The hook runs under the shared `auth.json` lock. Before calling it the pool re-reads the row; if another Hermes process (gateway + CLI, two agents) already rotated the pair, that pair is adopted and your hook is **not** called — safe for single-use refresh tokens. After the hook returns, the rotated row is written through to `auth.json`.
+The hook runs under the shared `auth.json` lock. Before calling it the pool re-reads the row; if another Hermes process (gateway + CLI, two agents) already rotated the pair, that pair is adopted and your hook is **not** called — safe for single-use refresh tokens. After the hook returns, the rotated row is written through to `auth.json`. So the hook cannot change logins through `services.logins`; see [Manage your provider's logins](/docs/developer-guide/plugins/sdk-guide#manage-your-providers-logins).
 
 No hooks
 
