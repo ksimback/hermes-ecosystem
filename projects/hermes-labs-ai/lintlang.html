@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files individually and can compare…">
+<meta name="description" content="LintLang is a local static linter for agent instruction files, prompts, and tool definitions. It checks files individually and can compare instructions across…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files individually and can compare…">
+<meta property="og:description" content="LintLang is a local static linter for agent instruction files, prompts, and tool definitions. It checks files individually and can compare instructions across…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files individually and can compare instructions across files to flag issues such as broken paths and conflicting directives; findings are advisory by default.",
+  "description": "LintLang is a local static linter for agent instruction files, prompts, and tool definitions. It checks files individually and can compare instructions across files to flag potential conflicts; findings are advisory by default.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2027-01-01T05:58:35.000Z",
+  "dateModified": "2027-01-01T13:46:44.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files individually and can compare instructions across files to flag issues such as broken paths and conflicting directives; findings are advisory by default.</p>
+    <p class="summary-text">LintLang is a local static linter for agent instruction files, prompts, and tool definitions. It checks files individually and can compare instructions across files to flag potential conflicts; findings are advisory by default.</p>
     <ul class="summary-highlights">
       <li>Runs without a model or API key.</li>
-      <li>Supports repository discovery and CI checks.</li>
-      <li>Includes an optional cross-file orchestration check.</li>
+      <li>Supports command-line scans and CI checks.</li>
+      <li>Can compare instructions across files with --orchestration.</li>
     </ul>
   </div>
 </section>
@@ -187,7 +187,8 @@
 </code></pre>
 <p><code>--orchestration</code> compares direct opposites, such as “always” and “never”, when the rest of the wording matches. It misses reworded conflicts. LintLang 1.0.1 also misses matching rules that contain inline code, such as a command in backticks, or that start in bold. It can report a false conflict when no agent reads both files, or when two commands differ only in spaces inside quotes.</p>
 <p>Findings are advisory by default. Add <code>--fail-on review</code> to make this example exit 1.</p>
-<p>To check each file on its own, leave the flag out. The two files above then both pass.</p>
+<p><a href="https://lintlang.ai/playground/instruction-conflicts">Try this example in your browser</a> without installing anything. Click <strong>Scan both files</strong> to see the conflict. The browser uses <code>--fail-on review</code>. In <code>CLAUDE.md</code>, change <code>Never run tests.</code> to <code>Always run tests.</code> and scan again. Both files should pass.</p>
+<p>To check each file on its own, omit <code>--orchestration</code>. Both files pass even when the instructions conflict.</p>
 <pre><code class="language-bash">uvx --isolated lintlang scan --discover .
 </code></pre>
 <p>For <code>REVIEW</code> or <code>FAIL</code>, start with the reported file and line. Check the suggested fix, edit the file and scan again. Use <code>--show-all</code> to see every finding.</p>

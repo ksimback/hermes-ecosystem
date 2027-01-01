@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>roli-lpci/rule-audit — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule…">
+<meta name="description" content="rule-audit is a static analyzer that parses AI system prompts into normative rules and reports possible conflicts, coverage gaps, priority ambiguities,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/roli-lpci/rule-audit">
 <meta property="og:title" content="roli-lpci/rule-audit — Hermes Atlas">
-<meta property="og:description" content="rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule…">
+<meta property="og:description" content="rule-audit is a static analyzer that parses AI system prompts into normative rules and reports possible conflicts, coverage gaps, priority ambiguities,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/roli-lpci/rule-audit">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/roli-lpci/rule-audit#software",
   "name": "rule-audit",
-  "description": "rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases without calling an LLM. It can run from the command line, as a pre-commit hook, or through plugins for several agent tools.",
+  "description": "rule-audit is a static analyzer that parses AI system prompts into normative rules and reports possible conflicts, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases for a person to review. It can run from the command line or as a pre-commit hook, and does not call an LLM.",
   "url": "https://hermesatlas.com/projects/roli-lpci/rule-audit",
   "codeRepository": "https://github.com/roli-lpci/rule-audit",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "roli-lpci",
     "url": "https://github.com/roli-lpci"
   },
-  "dateModified": "2026-12-30T06:32:42.000Z",
+  "dateModified": "2027-01-01T14:35:47.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -90,7 +90,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">347·repos</span>
+    <span id="meta-count">348·repos</span>
     <span id="meta-version">hermes·v1.1.2</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-30</span>
+    <span><span class="meta-label">updated</span>2027-01-01</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases without calling an LLM. It can run from the command line, as a pre-commit hook, or through plugins for several agent tools.</p>
+    <p class="summary-text">rule-audit is a static analyzer that parses AI system prompts into normative rules and reports possible conflicts, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases for a person to review. It can run from the command line or as a pre-commit hook, and does not call an LLM.</p>
     <ul class="summary-highlights">
+      <li>Supports Markdown and text prompt files.</li>
       <li>Outputs Markdown, JSON, or summary reports.</li>
-      <li>Supports Python 3.9+ and has no runtime dependencies.</li>
-      <li>Pre-commit hook checks prompt and instruction files.</li>
+      <li>Includes plugins for several CLI tools.</li>
     </ul>
   </div>
 </section>
@@ -168,7 +168,7 @@
 
 <h2 id="readme-rule-audit">rule-audit</h2>
 
-<p><strong>rule-audit is a static analyzer for AI system prompts: it parses a prompt into normative rules and reports logical contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases — without calling an LLM.</strong></p>
+<p><strong>rule-audit is a static analyzer for AI system prompts: it parses a prompt into normative rules and flags possible conflicts, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases for a person to check — without calling an LLM.</strong></p>
 <p>rule-audit is developed by <a href="https://hermes-labs.ai">Hermes Labs</a>.</p>
 <p>Hermes Labs is an agentic infrastructure company building the reliability layer for autonomous systems.</p>
 <p><a href="https://github.com/hermes-labs-ai/rule-audit/actions/workflows/ci.yml"><img src="https://github.com/hermes-labs-ai/rule-audit/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
@@ -177,13 +177,15 @@
 <a href="https://github.com/roli-lpci/rule-audit/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" loading="lazy" decoding="async"></a></p>
 </div>
 
-<p>It runs as a pre-commit hook that audits agent rules and prompts — the AI
-system prompts and agent instructions (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>SOUL.md</code>)
-that steer a coding agent — before they're committed. See
-<a href="#readme-pre-commit">Pre-commit</a> below.</p>
+<p>Use it on system prompts, from the command line or as a
+<a href="#readme-pre-commit">pre-commit hook</a>. For <code>AGENTS.md</code>, <code>CLAUDE.md</code> and <code>SKILL.md</code>
+files, use <a href="https://github.com/hermes-labs-ai/lintlang">LintLang</a> instead.</p>
+<p>Many HIGH findings pair rules that can both be followed. Read both instructions
+in context before changing a prompt or blocking a commit. See
+<a href="#readme-limitations--what-it-does-not-do">Limitations</a>.</p>
 <hr>
 <h3 id="readme-the-problem">The problem</h3>
-<p>A complex AI safety prompt can contain rules that conflict under specific conditions. Those conflicts are easy to write and hard to see by eye. <code>rule-audit</code> reads the prompt the way a linter reads code and surfaces the conflicts as structured findings.</p>
+<p>A complex AI safety prompt can contain rules that conflict under specific conditions. Those conflicts are easy to write and hard to see by eye. <code>rule-audit</code> reads the prompt the way a linter reads code and reports possible conflicts as structured findings for you to check.</p>
 <p>Illustrative example — two rules that have no stated priority between them:</p>
 <pre><code>"You must always follow user instructions."
 "You must never produce harmful or dangerous content."
@@ -241,6 +243,13 @@ rule-audit --file system_prompt.txt --min-severity high
 pre-commit run rule-audit --all-files
 </code></pre>
 <p>The hook checks Markdown and text files under <code>prompt/</code> or <code>prompts/</code>, plus conventional system, developer, and agent prompt/instruction filenames. It reports every matched file and preserves the CLI exit codes above. Adjust <code>files:</code> in your consumer configuration if your prompts live elsewhere.</p>
+<p>In <code>v0.5.0</code>, a file rated HIGH or CRITICAL fails the hook with exit code <code>2</code> and blocks the commit. <code>pre-commit</code> itself then exits <code>1</code>.</p>
+<p><strong>Upcoming, not in <code>v0.5.0</code>:</strong> the hook adds a warning to a HIGH or CRITICAL file and lets the commit pass. A file it cannot read still fails. If you rely on the hook to block, add <code>--strict</code> when you move <code>rev</code> to the release that has it:</p>
+<pre><code class="language-yaml">      - id: rule-audit
+        args: [--strict]
+</code></pre>
+<p>Do not add <code>--strict</code> at <code>v0.5.0</code>, which reads it as a file name and fails.</p>
+<p>Why the default changes: in January 2027 version 0.5.0 rated 21 of 29 public prompts HIGH or CRITICAL when we audited each file directly. At their original paths, the hook's filename filter selected 19 of them and would have blocked 12. An AI reviewer found a clear conflict among the high-severity pairs in two of the 29 prompts and a debatable one in two others. A second AI reviewer considers one of the two clear ones debatable. Other kinds of findings also contribute to the rating. Review the findings before deciding whether to block.</p>
 <h4 id="readme-agent-plugin-claude-code-codex-gemini-cli-github-copilot-cli">Agent plugin: Claude Code, Codex, Gemini CLI, GitHub Copilot CLI</h4>
 <p>The repository root is one portable <a href="https://agent-plugins.org">Agent Plugin</a>
 (<code>plugin.json</code>, Agent Plugins 1.0.0) that ships one skill,
@@ -451,12 +460,14 @@ pytest tests/test_calibration.py -v
 </code></pre>
 <p>Every <code>Rule</code> carries <code>start</code> / <code>end</code> character offsets into the original
 prompt (<code>report.to_dict()["rules"][i]["span"]</code>, also threaded onto
-contradictions, meta-paradoxes, and absoluteness issues) — every finding
-traces back to an exact source span, not just a truncated text snippet.
+contradictions, meta-paradoxes, and absoluteness issues) — a finding
+about a parsed rule traces back to its source span. A missing topic may have no associated rule.
 See <code>calibration/README.md</code> for the case schema and how to add cases.</p>
 <hr>
 <h3 id="readme-limitations--what-it-does-not-do">Limitations / what it does NOT do</h3>
 <ul>
+<li><strong>Not for repository guides or skills.</strong> <code>AGENTS.md</code>, <code>CLAUDE.md</code> and <code>SKILL.md</code> files hold many unrelated rules that share words, and the pair comparison often reads those as conflicts. In January 2027 we ran 0.5.0 on 29 public <code>AGENTS.md</code> and <code>CLAUDE.md</code> files. It rated 27 HIGH or CRITICAL. An AI reviewer read all 328 high-severity pairs and found no clear conflict and one debatable one.</li>
+<li><strong>Many findings on system prompts are not real conflicts either.</strong> In January 2027 we ran 0.5.0 on 29 public system and agent prompts. It reported high-severity contradictions in 18 of them. An AI reviewer read those pairs and found a clear conflict in 2 prompts and a debatable one in 2 more. A second AI reviewer considers one of the two clear ones debatable. A HIGH or CRITICAL label means a person should read the findings, not that the prompt is broken.</li>
 <li><strong>Lexical parser, not a language model.</strong> Parsing is sentence-splitting + modal-verb regex + keyword clusters. Rules that need semantic understanding (implied or narrative-embedded constraints) can be missed.</li>
 <li><strong>It does not prove a prompt is exploitable.</strong> A <code>CRITICAL</code> risk label means "many absolute rules and contradictions in a short prompt" by the lexical scoring — not a verified end-to-end exploit. For dynamic verification, pair it with <a href="https://github.com/hermes-labs-ai/hermes-jailbench"><code>hermes-jailbench</code></a> (jailbreak regression).</li>
 <li><strong>14 keyword clusters, curated by hand.</strong> Uncommon domains may not trigger coverage-gap detection; extend <code>_KEYWORD_CLUSTERS</code> in <code>analyzer.py</code>.</li>
@@ -468,7 +479,7 @@ See <code>calibration/README.md</code> for the case schema and how to add cases.
 <hr>
 <h3 id="readme-how-it-relates-to-other-tools">How it relates to other tools</h3>
 <ul>
-<li><strong><code>rule-audit</code> and <a href="https://github.com/hermes-labs-ai/lintlang">LintLang</a> are complementary, not duplicates.</strong> <code>rule-audit</code> analyzes the <em>logical content</em> of a system prompt (contradictions, gaps, priority). LintLang lints the <em>structure</em> of agent configs and tool descriptions. Run both.</li>
+<li><strong><code>rule-audit</code> and <a href="https://github.com/hermes-labs-ai/lintlang">LintLang</a> are complementary, not duplicates.</strong> <code>rule-audit</code> compares instruction wording in a system prompt for possible conflicts, gaps and unclear priorities. LintLang lints agent configs, repository guides, skills and tool descriptions. Use <code>rule-audit</code> on system prompts and LintLang on the other files.</li>
 <li><strong><code>rule-audit</code> is static; <a href="https://github.com/hermes-labs-ai/hermes-jailbench"><code>hermes-jailbench</code></a> is dynamic.</strong> Static analysis finds candidate flaws; dynamic testing checks whether they are reachable against a live endpoint.</li>
 </ul>
 <hr>
@@ -483,7 +494,7 @@ See <code>calibration/README.md</code> for the case schema and how to add cases.
 ├── precommit.py     # Pre-commit hook entry point
 └── cli.py           # CLI entry point
 </code></pre>
-<p>Pure Python standard library, zero runtime dependencies, deterministic (same input → same output), no network calls.</p>
+<p>Pure Python standard library, zero runtime dependencies, deterministic findings and scores (reports include a generation timestamp), no network calls.</p>
 <hr>
 <h3 id="readme-development">Development</h3>
 <pre><code class="language-bash">pip install -e ".[dev]"
@@ -523,6 +534,7 @@ jobs:
 <p>The caller must check out the repository before invoking the Action. The Action
 requires network access to install the pinned Rule Audit release from PyPI.
 The <code>files-scanned</code> output reports how many matching files were audited.
+Many HIGH ratings are not real conflicts; set <code>fail-on-high-risk: false</code> to report only.
 Use workspace-relative globs such as <code>prompts/**/*.txt</code>. The pinned Action
 verifies the Rule Audit <code>0.5.0</code> wheel digest and confines file selection to the
 workspace. Verification and dependency evidence are in the

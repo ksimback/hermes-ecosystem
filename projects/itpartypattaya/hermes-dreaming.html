@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-dreaming — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-dreaming is a scheduled memory-consolidation plugin for Hermes Agent. Its deterministic rules review conversations and stored facts, then report…">
+<meta name="description" content="hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its Python script checks conversations and stored memory,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta property="og:description" content="hermes-dreaming is a scheduled memory-consolidation plugin for Hermes Agent. Its deterministic rules review conversations and stored facts, then report…">
+<meta property="og:description" content="hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its Python script checks conversations and stored memory,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming is a scheduled memory-consolidation plugin for Hermes Agent. Its deterministic rules review conversations and stored facts, then report proposed additions, updates, or cleanup for the agent to handle through its regular memory tool; on quiet nights, it can avoid waking the model.",
+  "description": "hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its Python script checks conversations and stored memory, then presents proposals for the agent to apply through the regular memory tool; the script itself does not write memory, and quiet nights do not start the model.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-31T20:06:58.000Z",
+  "dateModified": "2027-01-01T15:10:09.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-31</span>
+    <span><span class="meta-label">updated</span>2027-01-01</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming is a scheduled memory-consolidation plugin for Hermes Agent. Its deterministic rules review conversations and stored facts, then report proposed additions, updates, or cleanup for the agent to handle through its regular memory tool; on quiet nights, it can avoid waking the model.</p>
+    <p class="summary-text">hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its Python script checks conversations and stored memory, then presents proposals for the agent to apply through the regular memory tool; the script itself does not write memory, and quiet nights do not start the model.</p>
     <ul class="summary-highlights">
-      <li>Corroborates facts using mentions on distinct days.</li>
-      <li>Screens candidate memories for secrets and prompt injection.</li>
-      <li>Reports possible duplicates, conflicts, and memory loss.</li>
+      <li>Corroborates facts mentioned by people on distinct days.</li>
+      <li>Screens candidates for secrets, prompt injection, and dated events.</li>
+      <li>Can report memory outcomes when enabled.</li>
     </ul>
   </div>
 </section>
@@ -397,7 +397,8 @@ output unless it removed something; <code>--sweep-schedule ""</code> skips it. E
 only: existing jobs remain enabled, and the installer names them. To pause future starts use
 <code>hermes cron pause &lt;exact-id&gt;</code>; this does not cancel an execution already in progress.</p>
 <p>To persist a smaller installation, set <code>"cron": {"expected_roles": ["night", "sweep"]}</code> in
-<code>dreaming.json</code>. The allowed roles are <code>night</code>, <code>extract</code>, <code>sweep</code>; the default is all three, and <code>[]</code>
+<code>dreaming.json</code>. The allowed roles are <code>night</code>, <code>extract</code>, <code>apply</code>, <code>sweep</code>; the default is all four in
+apply mode and three without it, and <code>[]</code>
 deliberately expects/creates none. Installer and checker share this policy. Excluding a role does
 not pause an existing job: one that is still active is reported. Invalid config is an error, never
 an instruction to fall back to creating all jobs. No prompt/intent sidecar is needed.
@@ -477,9 +478,9 @@ loud too.</li>
 </tr>
 <tr>
 <td><code>jsonl</code></td>
-<td>one JSON object per line: <code>fact_store_path</code>, <code>fact_columns</code></td>
+<td>one JSON object per line, UTF-8: <code>fact_store_path</code>, <code>fact_columns</code></td>
 <td>—</td>
-<td>the simplest export format</td>
+<td>the simplest export format. A line that is not JSON, or a last line cut off, is skipped with a warning; a file in another encoding, or without one readable line, is reported as unreadable — never taken for an empty store</td>
 </tr>
 <tr>
 <td><code>none</code></td>
@@ -766,15 +767,15 @@ block scalars (<code>|</code>). To read such a config, run the scripts with Herm
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 78.2K</div>
+        <div class="stars">★ 78.8K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 71.2K</div>
+        <div class="stars">★ 71.3K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/volcengine/OpenViking">
-        <div class="stars">★ 44.3K</div>
+        <div class="stars">★ 44.4K</div>
         <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">

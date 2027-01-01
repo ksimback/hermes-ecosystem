@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/hermes-blind — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Hermes Blind extracts text from the first recognized user turn in supported Claude Code or Codex JSONL session logs and creates an inspectable Markdown…">
+<meta name="description" content="Hermes Blind is a command-line tool that extracts the first human request from local Claude Code or Codex JSONL session transcripts and creates a Markdown…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind">
 <meta property="og:title" content="hermes-labs-ai/hermes-blind — Hermes Atlas">
-<meta property="og:description" content="Hermes Blind extracts text from the first recognized user turn in supported Claude Code or Codex JSONL session logs and creates an inspectable Markdown…">
+<meta property="og:description" content="Hermes Blind is a command-line tool that extracts the first human request from local Claude Code or Codex JSONL session transcripts and creates a Markdown…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind#software",
   "name": "hermes-blind",
-  "description": "Hermes Blind extracts text from the first recognized user turn in supported Claude Code or Codex JSONL session logs and creates an inspectable Markdown recovery anchor. It uses deterministic rules, runs without calling a model or sending logs over the network, and also offers prompt wrapping with evidence and uncertainty constraints.",
+  "description": "Hermes Blind is a command-line tool that extracts the first human request from local Claude Code or Codex JSONL session transcripts and creates a Markdown recovery scaffold. It also offers a synthetic demo and an option to wrap evaluation prompts with evidence and hedging constraints. Extraction is experimental, so the README advises checking the result against the transcript and later corrections.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind",
   "codeRepository": "https://github.com/hermes-labs-ai/hermes-blind",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-31T05:20:25.000Z",
+  "dateModified": "2027-01-01T15:06:36.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-31</span>
+    <span><span class="meta-label">updated</span>2027-01-01</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Blind extracts text from the first recognized user turn in supported Claude Code or Codex JSONL session logs and creates an inspectable Markdown recovery anchor. It uses deterministic rules, runs without calling a model or sending logs over the network, and also offers prompt wrapping with evidence and uncertainty constraints.</p>
+    <p class="summary-text">Hermes Blind is a command-line tool that extracts the first human request from local Claude Code or Codex JSONL session transcripts and creates a Markdown recovery scaffold. It also offers a synthetic demo and an option to wrap evaluation prompts with evidence and hedging constraints. Extraction is experimental, so the README advises checking the result against the transcript and later corrections.</p>
     <ul class="summary-highlights">
-      <li>Offers goals, first-sentence, and full extraction modes.</li>
-      <li>Supports portable skill or plugin installation for Claude Code, Codex CLI, and Gemini CLI.</li>
-      <li>Extraction is experimental and may select the wrong text.</li>
+      <li>Supports local Claude Code and Codex transcripts</li>
+      <li>Can preserve the full first message, up to 4,000 characters</li>
+      <li>Runs the synthetic demo offline after download</li>
     </ul>
   </div>
 </section>
@@ -193,7 +193,7 @@ Check your local log without starting over.</p>
 It runs offline after download. No model or personal logs needed.</p>
 <pre><code class="language-bash">uvx hermes-blind demo
 </code></pre>
-<p>The <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/v0.4.2/src/hermes_blind/synthetic-demo.jsonl">sample session</a>
+<p>The <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/v0.5.0/src/hermes_blind/synthetic-demo.jsonl">sample session</a>
 ends with “For now, compare the two build logs.” Blind extracts these lines from <strong>turn one</strong>.</p>
 <blockquote>
 <p>Ship the sample installer and verify it from a clean environment</p>
@@ -211,9 +211,10 @@ corrections before reusing any output.</p>
 <pre><code class="language-bash">pipx install hermes-blind
 </code></pre>
 <p>Or:</p>
-<pre><code class="language-bash">python -m pip install hermes-blind
+<pre><code class="language-bash">python -m pip install --upgrade hermes-blind
 </code></pre>
-<p>Confirm the installed release with <code>hermes-blind --version</code>.</p>
+<p>If you already installed it with pipx, run <code>pipx upgrade hermes-blind</code>.
+Confirm the installed release with <code>hermes-blind --version</code>.</p>
 <p>After installation, run the demo offline with Hermes Blind 0.4.0 or later.</p>
 <pre><code class="language-bash">hermes-blind demo
 </code></pre>
@@ -221,36 +222,78 @@ corrections before reusing any output.</p>
 <p>Choose an intact local Codex or Claude Code JSONL transcript by path.
 Run this in a private directory. The Markdown file can contain sensitive
 text from the first user turn.</p>
-<pre><code class="language-bash">hermes-blind apply --session /path/to/session.jsonl --format auto --turn 9 --out recovery.md
+<pre><code class="language-bash">hermes-blind apply --session '/path/to/session.jsonl' --format auto --anchor-mode full --turn 9 --out recovery.md
 </code></pre>
-<p>Replace <code>9</code> with the turn you want to label in the anchor. Compare
-<code>stated_goal</code> and the extracted constraints with the first human request
-and any later corrections.</p>
+<p>Replace <code>9</code> with the turn you want to label in the anchor. Compare the
+recovered text with the first human request and any later corrections.</p>
+<p><strong>Keep <code>--anchor-mode full</code> in the command.</strong> It copies the whole first
+message, including rules such as “do not change the column order”, up to
+4,000 characters. A longer message is cut there and ends with
+<code>…[truncated]</code>. Read the rest in the session log.</p>
+<p>Without that option, Blind uses the shorter <code>goals</code> mode. It keeps the first
+sentence and sentences that contain a word such as “fix”, “add” or “test”.
+It leaves out everything else. From 0.5.0 the output says when it does not
+hold the whole message. We tried ten common ways to state a rule. <code>goals</code>
+lost eight of them, including “Never delete customer records.” <code>full</code> kept
+all ten.</p>
 <p><strong>Using Codex with AGENTS.md?</strong> Use 0.4.2 or later. In three Codex CLI
 0.162.1 examples, the 0.4.1 release selected a workspace heading, included
 an attachment path, or missed a request starting with <code>&lt;plan&gt;</code>. Check yours
 with <code>hermes-blind --version</code>.</p>
 <p>Blind uses Codex’s per-part labels when available. In older logs without
 labels, a pasted copy of a complete workspace instruction block can look
-identical to injected context. In sessions that use Codex goals, 0.4.2 can
+identical to injected context. In sessions that use Codex goals, Blind can
 still select a generated <code>&lt;codex_internal_context source="user_goal"&gt;</code> block
 instead of the request you typed. If the anchor is wrong, keep it private
 and check the transcript directly.</p>
-<p>From the project directory for an active Claude Code or Codex session:</p>
-<pre><code class="language-bash">hermes-blind apply   --latest   --format auto   --turn 9   --out recovery.md
+<p><strong>Claude Code: let Blind find the log.</strong> Run this in the folder where you
+started the session. It needs <a href="https://docs.astral.sh/uv/">uv</a>:</p>
+<pre><code class="language-bash">uvx hermes-blind==0.5.0 apply --latest --format claude --cwd . --anchor-mode full --turn 9 --out recovery.md
 </code></pre>
-<p>Blind prints the session file it selected to stderr and writes an inspectable anchor to <code>recovery.md</code>.
-The anchor can contain sensitive text from the first user turn. Keep it in a
+<p>This writes <code>recovery.md</code> into your project folder. Do not commit it, or give
+<code>--out</code> a path outside the project.</p>
+<p>It uses the newest log from a session started in exactly that folder, and prints
+the path of the log it chose. <strong>Keep the version in the command.</strong> Before 0.5.0,
+the same options could write another project's request to <code>recovery.md</code>. If you
+installed Blind, <code>hermes-blind --version</code> must show 0.5.0 or later before you
+use <code>hermes-blind</code> in place of <code>uvx hermes-blind==0.5.0</code>.</p>
+<p><strong>If it finds none,</strong> it writes nothing. You may have started the session in
+another folder. Go there and run it again. If the folder was moved or renamed
+since, choose a log under <code>~/.claude/projects/</code> yourself, open it to check that
+it is yours, and pass it with <code>--session</code>.</p>
+<p><strong>What it cannot tell apart.</strong> It compares folder paths only. Projects that used
+the same path, such as <code>/workspace</code> in two containers that share one <code>~/.claude</code>,
+look the same. A session forked from another project counts too, and its first
+request comes from that project.</p>
+<p>If Claude Code runs with <code>CLAUDE_CONFIG_DIR</code>, its logs are in that folder. Set
+the same value in this terminal first:</p>
+<pre><code class="language-bash">export CLAUDE_CONFIG_DIR='/path/to/claude-folder'
+</code></pre>
+<p><strong>Codex: find the log first.</strong> Its logs are not sorted by project. This lists
+the three newest ones and the folder each session started in:</p>
+<pre><code class="language-bash">ls -t ~/.codex/sessions/*/*/*/rollout-*.jsonl | head -3 | while read -r log; do
+  echo "$log"
+  head -n 1 "$log" | grep -o '"cwd": *"[^"]*"' | head -n 1
+done
+</code></pre>
+<p>Pass the one for your project to the <code>--session</code> command above.</p>
+<p><strong>Check before you reuse the text.</strong> The first lines of <code>recovery.md</code> show the
+request. Make sure it is from the session you want. You may have had several in
+the same folder.</p>
+<p>The anchor can contain sensitive text from the first user turn. Keep it in a
 private directory and review it before sharing or adding it to another agent
 session. See the <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/SECURITY.md">security policy</a> for file and host boundaries.</p>
-<p>Here’s an excerpt from <code>apply</code> on the bundled example. The requested label
-is turn 9 even though the file contains only two user turns.</p>
+<p>Here’s an excerpt from <code>apply --anchor-mode full</code> on the bundled example.
+The requested label is turn 9 even though the file contains only two user turns.</p>
 <pre><code class="language-markdown"># Recovery scaffold (anchor-extracted from turn 1, applied at turn 9)
 
 ## Original anchor
 - stated_goal: "Ship the sample installer and verify it from a clean environment"
-- goal set (extracted from turn 1, 1 additional of 2 goal sentences):
-  1. Verify that it leaves the existing configuration files intact.
+- full turn-1 text:
+
+```
+Ship the sample installer and verify it from a clean environment. Verify that it leaves the existing configuration files intact.
+```
 
 ## Session state
 - session file: synthetic-demo.jsonl
@@ -268,8 +311,8 @@ the work, you may need the user's original wording alongside the current plan.</
 <li><strong>Find the latest supported session.</strong> Discover a recent usable Claude Code or Codex JSONL log from supported local locations.</li>
 <li><strong>Extract the first request.</strong> Look for the first user turn, skipping supported forms of tool output, sub-agent turns, compaction summaries and injected context.</li>
 <li><strong>Generate a compact anchor.</strong> Produce Markdown that can be inspected before it is reintroduced to an agent.</li>
-<li><strong>Choose how much to recover.</strong> Use <code>goals</code>, <code>first-sentence</code>, or <code>full</code> extraction modes depending on the context budget.</li>
-<li><strong>Work across agent hosts.</strong> Install the portable skill/plugin surface in Claude Code, Codex CLI, or Gemini CLI.</li>
+<li><strong>Choose how much to recover.</strong> Use <code>full</code> to keep the whole request, up to 4,000 characters. <code>goals</code> and <code>first-sentence</code> are shorter and leave text out.</li>
+<li><strong>Work across agent hosts.</strong> Install the skill in Claude Code, Codex CLI, Gemini CLI, or GitHub Copilot CLI.</li>
 <li><strong>Inject at a chosen turn.</strong> Hermes Agent can call Blind through a <code>pre_llm_call</code> hook.</li>
 <li><strong>Wrap evaluation prompts.</strong> Add explicit evidence and uncertainty constraints without calling a model.</li>
 </ul>
@@ -287,19 +330,19 @@ It never calls a model or sends the log over the network.</p>
 </tr>
 </thead>
 <tbody><tr>
+<td><code>full</code></td>
+<td>Keeps the whole first message, up to 4,000 characters. Marks a longer one with <code>…[truncated]</code></td>
+<td>You need every rule and detail. Recommended</td>
+</tr>
+<tr>
 <td><code>goals</code> (default)</td>
-<td>Preserves up to 12 goal-carrying sentences from the first user turn</td>
-<td>Multi-step engineering tasks</td>
+<td>Keeps the opening, up to 240 characters, and up to 12 sentences with a goal word such as “fix”, “add” or “test”, each cut at 220 characters. Leaves out the rest, often including “do not” rules</td>
+<td>You want a short reminder of the task and will check the rules yourself</td>
 </tr>
 <tr>
 <td><code>first-sentence</code></td>
-<td>Keeps the opening fragment, up to 240 characters</td>
-<td>Very tight context budgets or simple prompts</td>
-</tr>
-<tr>
-<td><code>full</code></td>
-<td>Keeps up to 4,000 characters from the first prompt</td>
-<td>The first prompt is already structured like a specification</td>
+<td>Keeps the opening, up to 240 characters</td>
+<td>You only need to recognize the session</td>
 </tr>
 </tbody></table>
 <p><code>--format auto</code> recognizes supported Claude Code and Codex JSONL shapes.</p>
@@ -314,33 +357,38 @@ It never calls a model or sends the log over the network.</p>
 </ul>
 <p>The <code>--turn</code> value is a label for the recovery artifact. Blind does not automatically detect the correct intervention turn.</p>
 <h3 id="readme-session-discovery">Session discovery</h3>
-<p><code>--latest</code> starts with Claude Code logs for the current project and scans local Codex rollouts, then chooses the newest usable log containing a user turn. If no Claude Code log matches and <code>--cwd</code> was not passed, the Claude search widens to other projects.</p>
+<p><code>--latest</code> chooses the newest usable log that contains a user turn. Unless you limit it, that can be another project's log:</p>
+<ul>
+<li>Codex logs are searched for every project, with or without <code>--cwd</code>.</li>
+<li>Without <code>--cwd</code>, the Claude Code search falls back to every project if it finds nothing for the current folder.</li>
+<li>With <code>--latest --format claude --cwd .</code>, it uses only Claude Code logs that record exactly that folder as their start, and stops if there is none. Before 0.5.0 it could take a log from <code>blue-api</code> when you asked for <code>blue/api</code>. Without <code>--format claude</code>, it can still use a Codex log from another project.</li>
+</ul>
+<p>For Claude Code, use <code>--latest --format claude --cwd .</code>. For Codex, <a href="#readme-recover-a-long-agent-session">find the log and pass it with <code>--session</code></a>.</p>
 <p>It honors:</p>
 <ul>
 <li><code>CLAUDE_CONFIG_DIR</code></li>
 <li><code>CODEX_HOME</code></li>
 <li><code>--cwd PATH</code></li>
 </ul>
-<p>If discovery is ambiguous or nothing matches, Blind exits instead of silently guessing.</p>
-<p>If you know the transcript path, <a href="#readme-recover-a-long-agent-session">select the session explicitly</a>.</p>
+<p>If two logs have the same modification time or nothing matches, Blind exits without writing a file.</p>
 <p>Generated recovery files can contain user-authored session text. Inspect them before sharing externally.</p>
 <h3 id="readme-use-it-from-an-agent">Use it from an agent</h3>
 <p>After installation, choose a private output directory and a turn label.</p>
 <blockquote>
-<p>In this project, run <code>hermes-blind apply --latest --format auto --turn 9 --out /path/to/private/recovery.md</code>. Let me check which log you picked and review the file locally before you use it. Check my later instructions for changes.</p>
+<p>Run <code>hermes-blind apply --session '/path/to/session.jsonl' --format auto --anchor-mode full --turn 9 --out /path/to/private/recovery.md</code>. Let me review the file locally before you use it. Check my later instructions for changes.</p>
 </blockquote>
-<p>An agent can send text to its provider. Only share lines you approve.</p>
+<p>Replace the log path with one you <a href="#readme-recover-a-long-agent-session">found and checked</a>. An agent can send text to its provider. Only share lines you approve.</p>
 <h3 id="readme-hermes-agent-hook">Hermes Agent hook</h3>
 <p>Hermes Agent's <code>pre_llm_call</code> shell-hook contract can inject an anchor at a turn you choose:</p>
 <pre><code class="language-yaml">hooks:
   pre_llm_call:
-    - command: "hermes-blind hermes-agent-hook --at-turn 9"
+    - command: "hermes-blind hermes-agent-hook --at-turn 9 --anchor-mode full"
       timeout: 5
 </code></pre>
-<p>At the selected turn, Blind reads the hook payload from stdin and returns a compact context block.</p>
+<p>At the selected turn, Blind reads the hook payload from stdin and returns a context block. With <code>--anchor-mode full</code> the block holds the first message, up to 4,000 characters. Without it, the agent gets the shorter <code>goals</code> version, which can leave out your rules.</p>
 <p>The intervention point is chosen by the developer or harness. It is not an automatically detected drift event.</p>
 <h3 id="readme-portable-plugin--skill-installation">Portable plugin / skill installation</h3>
-<p>The repository ships a portable plugin/skill surface for Claude Code, Codex CLI, and Gemini CLI.</p>
+<p>Choose your agent host below. For session recovery, use a Claude Code or Codex JSONL file.</p>
 <h4 id="readme-claude-code">Claude Code</h4>
 <pre><code class="language-bash">claude plugin marketplace add hermes-labs-ai/hermes-blind
 claude plugin install hermes-blind@hermes-blind
@@ -349,9 +397,29 @@ claude plugin install hermes-blind@hermes-blind
 <pre><code class="language-bash">codex plugin marketplace add hermes-labs-ai/hermes-blind
 codex plugin add hermes-blind@hermes-blind
 </code></pre>
-<h4 id="readme-gemini-cli">Gemini CLI</h4>
-<pre><code class="language-bash">gemini extensions install https://github.com/hermes-labs-ai/hermes-blind --ref v0.4.2
+<h4 id="readme-github-copilot-cli">GitHub Copilot CLI</h4>
+<p>Use the <a href="https://github.com/hermes-labs-ai/plugins">Hermes Labs marketplace</a>.
+Skip the first command if you already registered it.</p>
+<pre><code class="language-bash">copilot plugin marketplace add hermes-labs-ai/plugins
+copilot plugin install hermes-blind@hermes-labs-copilot
+copilot skill list
 </code></pre>
+<p>Look for the enabled <code>hermes-blind</code> skill. Copilot hosts the instructions.
+Hermes Blind reads only Claude Code and Codex JSONL, so it cannot recover
+requests from Copilot logs. For your own session, specify the exact file
+and compare the recovered text with the first request before using it.</p>
+<p>Try the bundled synthetic session with <code>uvx hermes-blind==0.5.0 demo</code>.
+The first request includes both a clean install and keeping existing
+configuration files intact. No personal session is needed.</p>
+<p>To remove the skill, run
+<code>copilot plugin uninstall hermes-blind@hermes-labs-copilot</code> and check
+<code>copilot skill list</code> again. This leaves the shared marketplace registered.</p>
+<h4 id="readme-gemini-cli">Gemini CLI</h4>
+<pre><code class="language-bash">gemini extensions install https://github.com/hermes-labs-ai/hermes-blind --ref v0.5.0
+</code></pre>
+<p>This install stays at v0.5.0. To move to another release, run
+<code>gemini extensions uninstall hermes-blind</code>, then install it again with the new
+version.</p>
 <p>Important boundary: <strong>Gemini CLI can host the Hermes Blind skill, but Hermes Blind does not currently recover Gemini session logs.</strong> From Gemini, the skill can operate on a Claude Code or Codex session you name.</p>
 <p>For packaging details, see the <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/.claude-plugin/marketplace.json">Claude marketplace manifest</a>, <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/.agents/plugins/marketplace.json">Codex marketplace manifest</a>, <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/gemini-extension.json">Gemini extension manifest</a>, and <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/claude-plugin/README.md">Claude plugin notes</a>.</p>
 <h3 id="readme-evidence-bound-evaluation-prompts">Evidence-bound evaluation prompts</h3>
@@ -381,8 +449,7 @@ prompt = wrap(
 <p>The wrapper formats text and makes no model call.</p>
 <h3 id="readme-machine-readable-evidence-envelope">Machine-readable evidence envelope</h3>
 <p>The same recovery extraction can be emitted in a machine-readable Hermes Reliability Lab result envelope:</p>
-<pre><code class="language-bash">python -m hermes_blind.evidence --session /path/to/session.jsonl --format auto
-python -m hermes_blind.evidence --latest
+<pre><code class="language-bash">python -m hermes_blind.evidence --session '/path/to/session.jsonl' --format auto --anchor-mode full
 </code></pre>
 <p>The envelope adds observability around the same extraction: tool version, input hash, parsing findings, exit status, and other run metadata.</p>
 <p>See <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/EVALUATION.md">EVALUATION.md</a> for implementation and evaluation details.</p>
@@ -431,15 +498,15 @@ python -m hermes_blind.evidence --latest
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 78.2K</div>
+        <div class="stars">★ 78.8K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 71.2K</div>
+        <div class="stars">★ 71.3K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/volcengine/OpenViking">
-        <div class="stars">★ 44.3K</div>
+        <div class="stars">★ 44.4K</div>
         <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">

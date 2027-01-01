@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ucsandman/DashClaw — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="DashClaw is a self-hostable approval layer that evaluates agent actions and can block calls before execution through supported enforcement integrations. It…">
+<meta name="description" content="DashClaw is an approval layer for AI agent actions. At supported enforcement points, it can pause or block actions before execution, route pending requests…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ucsandman/DashClaw">
 <meta property="og:title" content="ucsandman/DashClaw — Hermes Atlas">
-<meta property="og:description" content="DashClaw is a self-hostable approval layer that evaluates agent actions and can block calls before execution through supported enforcement integrations. It…">
+<meta property="og:description" content="DashClaw is an approval layer for AI agent actions. At supported enforcement points, it can pause or block actions before execution, route pending requests…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ucsandman/DashClaw">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ucsandman/DashClaw#software",
   "name": "DashClaw",
-  "description": "DashClaw is a self-hostable approval layer that evaluates agent actions and can block calls before execution through supported enforcement integrations. It routes pending requests for review, records decisions in a ledger, and supports integrations including Claude Code, Codex, Hermes, OpenClaw, MCP, Node, Python, and REST.",
+  "description": "DashClaw is an approval layer for AI agent actions. At supported enforcement points, it can pause or block actions before execution, route pending requests for review, and record decisions in a ledger. It supports several agent runtimes and can be self-hosted under the MIT license.",
   "url": "https://hermesatlas.com/projects/ucsandman/DashClaw",
   "codeRepository": "https://github.com/ucsandman/DashClaw",
   "applicationCategory": "BusinessApplication",
@@ -56,7 +56,7 @@
     "name": "ucsandman",
     "url": "https://github.com/ucsandman"
   },
-  "dateModified": "2027-01-01T07:08:06.000Z",
+  "dateModified": "2027-01-01T12:21:09.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">DashClaw is a self-hostable approval layer that evaluates agent actions and can block calls before execution through supported enforcement integrations. It routes pending requests for review, records decisions in a ledger, and supports integrations including Claude Code, Codex, Hermes, OpenClaw, MCP, Node, Python, and REST.</p>
+    <p class="summary-text">DashClaw is an approval layer for AI agent actions. At supported enforcement points, it can pause or block actions before execution, route pending requests for review, and record decisions in a ledger. It supports several agent runtimes and can be self-hosted under the MIT license.</p>
     <ul class="summary-highlights">
-      <li>Supported hooks and gateway integrations can cancel blocked calls.</li>
-      <li>Review pending actions in the inbox, CLI, or phone PWA.</li>
-      <li>Decision records and signed exports support later review.</li>
+      <li>Review pending actions in an approvals inbox, CLI, or phone PWA.</li>
+      <li>Preview scoped grants for eligible future actions.</li>
+      <li>Provides Node and Python SDKs, REST, and MCP integrations.</li>
     </ul>
   </div>
 </section>
@@ -244,11 +244,11 @@
   decision=block  (fail-closed, hook exit 2)
   -&gt; tool call cancelled. never executed. decision recorded in the ledger.
 </code></pre>
-<p><strong>What a fresh install holds.</strong> Those four catches came from the maintainer's own instance, which runs more rules than the default. The default pack is narrow on purpose: an approval request every ten seconds trains people to turn the guard off. Out of the box it holds <code>rm -rf</code> on your home directory, the filesystem root or the whole folder the agent works in, <code>DROP TABLE</code>, <code>TRUNCATE</code> and a <code>DELETE</code> or <code>UPDATE</code> with no <code>WHERE</code> through <code>psql</code>, raw disk overwrites, a force push to a protected branch, writes to secret files, a recursive delete of a Windows user profile, and purchases it can classify. Of the four lines above, a fresh install holds the first three. The fourth runs until you put the matching rule on your Short List in <code>/policies</code>. <a href="https://www.dashclaw.io/stops">dashclaw.io/stops</a> shows the real verdict for each dangerous command class it covers, default first, produced by running each command through the shipped hook and guard (<code>npm run stops:generate</code>).</p>
+<p><strong>What a fresh install holds.</strong> Those four catches came from the maintainer's own instance, which runs more rules than the default. The default pack is narrow on purpose: an approval request every ten seconds trains people to turn the guard off. Out of the box it holds <code>rm -rf</code> on your home directory, the filesystem root or the whole folder the agent works in, <code>DROP TABLE</code>, <code>TRUNCATE</code> and a <code>DELETE</code> or <code>UPDATE</code> with no <code>WHERE</code> through <code>psql</code>, a database connector or a <code>node -e</code> one-liner, a schema tool that empties the database (<code>prisma migrate reset</code>, <code>drizzle-kit push --force</code>), <code>terraform destroy</code>, an API call that deletes a volume, database or project, a loop that deletes mail, raw disk overwrites, a force push to a protected branch, writes to secret files, a recursive delete of a Windows user profile, and purchases it can classify. Of the four lines above, a fresh install holds the first three. The fourth runs until you put the matching rule on your Short List in <code>/policies</code>. <a href="https://www.dashclaw.io/stops">dashclaw.io/stops</a> shows the real verdict for each dangerous command class it covers, default first, produced by running each command through the shipped hook and guard (<code>npm run stops:generate</code>).</p>
 <p>The audience is narrow on purpose: a solo developer or small team running long, <strong>unattended</strong> coding-agent sessions (overnight runs, CI agents, background fleets) against a real repo and real infrastructure. You kick off a one-to-six-hour run, cannot watch every tool call, and are one bad run away from any of the four lines above.</p>
-<p><strong>Where DashClaw fits.</strong> Local runtime permission prompts serve the operator who is at the keyboard. DashClaw focuses on unattended work: remote and async approval, shared policy across supported runtimes, an auditable decision trail with signed evidence where issued, calibrated interruptions, and time-bounded liveness diagnostics for installed enforcement seams.</p>
+<p><strong>Where DashClaw fits.</strong> Coding agents ship their own permission checks, and some can send a prompt to your phone. DashClaw does not replace them. It adds what sits outside any one agent: shared policy across supported runtimes, remote and async approval from a server you host, an auditable decision trail with signed evidence where issued, calibrated interruptions, and time-bounded liveness diagnostics for installed enforcement seams.</p>
 <h3 id="readme-the-loop-in-code">The loop in code</h3>
-<p>It is 2am, the run is in hour three, and the agent reasons its way to <code>git push --force origin main</code>. With the hook installed, DashClaw freezes the call and pages you wherever you are; you tap deny, and the decision ledger records the resolution. A signed receipt exists only where the eligible evidence path issues one.</p>
+<p>It is 2am, the run is in hour three, and the agent reasons its way to <code>git push --force origin main</code>. With the hook installed, DashClaw holds the call and puts a request in your Approvals inbox, and on any <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/approval-channels.md">approval channel</a> you have set up. The hook waits for your answer (120 seconds on a fresh Claude Code or Codex install, adjustable). You tap deny, and the decision ledger records the resolution. With no answer in time the call is blocked, the request stays open for 7 days, and a later approval can be used when the agent asks again. A signed receipt exists only where the eligible evidence path issues one.</p>
 <p>The hook seam owns this lifecycle inside Claude Code, Codex, and Hermes. A bare SDK integration is cooperative, so application code must keep the real effect inside <code>runGoverned()</code> as shown here.</p>
 <pre><code class="language-javascript">import { DashClaw } from 'dashclaw';
 const claw = new DashClaw({ baseUrl: process.env.DASHCLAW_BASE_URL, apiKey: process.env.DASHCLAW_API_KEY, agentId: 'nightly-agent' });
@@ -273,11 +273,15 @@ await claw.runGoverned(
     F --&gt;|promote| G
     F --&gt;|discard| D
     G --&gt;|confirmed claim| C[Tool runs]
-    G --&gt;|rejected or uncertain| D
+    G --&gt;|rejected| D
+    G --&gt;|unresolved| P{Claim policy}
+    P --&gt;|proceed| C
+    P --&gt;|block| D
     C --&gt; L[(Decision and outcome records&lt;br/&gt;receipts where issued)]
     D --&gt; L
-    L -.-&gt; P[Independent liveness probe&lt;br/&gt;tests the installed seam]
+    L -.-&gt; V[Independent liveness probe&lt;br/&gt;tests the installed seam]
 </code></pre>
+<p>A claim is unresolved when the ledger cannot answer after the guard has already allowed the call. In the hooks, <code>DASHCLAW_EXECUTION_CLAIM_POLICY</code> decides what happens next: <code>proceed</code> (the default) runs the call and records it as unclaimed, and <code>block</code> stops it. <code>runGoverned()</code> always stops. See the <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/hooks/README.md">hook settings</a>.</p>
 <p>The decision lattice is <code>allow &lt; warn &lt; allow_contained &lt; require_approval &lt; block</code>. Join is <code>max</code>; a <code>block</code> is absolute and cannot be downgraded in the ledger. <code>allow_contained</code> only ever reaches a caller that advertised the capability string for the staging medium it would use — <code>client_capabilities: ['allow_contained']</code> for a git worktree, <code>['allow_contained:db']</code> for an ephemeral database branch; an older client sees <code>require_approval</code> instead (version skew only tightens).</p>
 <blockquote>
 <p><strong>Important:</strong> <strong>Enforcement is mechanically real only where DashClaw sits in the seam between decide and execute:</strong> the Claude Code, Codex, and Hermes PreToolUse hooks (fail-closed, exit-2 on block), the OpenClaw gateway, and <code>dashclaw_invoke</code>. Everywhere else (bare SDK, API, and MCP callers, desktop chat) governance is <strong>cooperative</strong>: the caller consults guard and honors the decision; recording requires the caller to use a recording path. A block is never downgraded in the ledger. DashClaw does not claim universal hard enforcement. Even at the mechanical seam, the hook runs at the agent's own privilege level. An agent with write access to the hook path can disable its governor; DashClaw can govern and report that write, but the tamper-resistant boundary belongs to the deployment: a container, separate OS user, or read-only hook path. Per-surface table and full threat model: <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/enforcement-boundary.md"><code>docs/architecture/enforcement-boundary.md</code></a>.</p>
@@ -288,7 +292,7 @@ await claw.runGoverned(
 <li><strong>Not a general tracing product.</strong> DashClaw focuses on policy decisions before execution. It can halt calls at the supported mechanical seams above; cooperative callers must honor the result. If you primarily need model traces and evaluation dashboards, this is not that.</li>
 <li><strong>Not a general agent platform.</strong> DashClaw does not provide a broad calendar, CRM, messaging, or RAG tool suite. It retains one bounded, operator-configured capability seam: <code>dashclaw_invoke</code> can hold a registered credential and execute that registered external API after server-side governance. The v5.0.0 cull removed the wider platform tier, and a CI <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/THESIS.md#the-anti-regrowth-brake">surface-budget brake</a> prevents it growing back.</li>
 <li><strong>Not universal hard enforcement.</strong> Enforcement is mechanical only at the seam (the hooks, the OpenClaw gateway, <code>dashclaw_invoke</code>); everywhere else it is cooperative. See the boundary note above.</li>
-<li><strong>Not tamper-proof against the agent it governs.</strong> The hook runs at the agent's privilege level, inside the blast radius of the thing it governs. It stops the accident class and makes tampering visible and policy-blocked; it cannot stop a determined process executing at the same privilege. Real isolation is a deployment property — container, separate OS user, or read-only hook path — and DashClaw's docs say so instead of pretending otherwise.</li>
+<li><strong>Not tamper-proof against the agent it governs.</strong> The hook runs at the agent's privilege level, inside the blast radius of the thing it governs. It stops the accident class and makes tampering visible, and a <code>protected_path</code> policy you add can block writes to the hook files; it cannot stop a determined process executing at the same privilege. Real isolation is a deployment property — container, separate OS user, or read-only hook path — and DashClaw's docs say so instead of pretending otherwise.</li>
 <li><strong>Not battle-tested at scale.</strong> First commit was February 2026. It is proven by continuous dogfood, not by a large install base. See <a href="#readme-project-status">Project status</a>.</li>
 </ul>
 <p>Full product definition and everything explicitly out of scope: <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/THESIS.md"><code>THESIS.md</code></a>.</p>
@@ -430,7 +434,7 @@ bash scripts/install-hermes-plugin.sh --endpoint &lt;url&gt; --key &lt;oc_live_.
 <p>The protocol-1 diagram above shows the current execution path. Eight points define its scope:</p>
 <ol>
 <li><strong>Every action inside a mechanical integration's configured governance scope is evaluated against active policies before that integration releases it.</strong> Cooperative SDK, API, and ordinary MCP callers receive the same verdict but remain responsible for honoring it. Policies are declarative. The builder ships with pre-built safety switches (Deploy Gate, Risk Threshold, Rate Limiter, Evidence Required, Protected Path, Subagent Constraint, and others across the guard policy types), an AI generator, YAML import, and a pack gallery at <code>/policies/packs</code> — curated packs (spend, outbound comms, unattended overnight runs, prod infra, subagent fleets, and more), each previewable against your own action history before a one-click install.</li>
-<li><strong>The default pack is narrowly scoped.</strong> New self-hosted organizations receive the catastrophe pack. Its named rules hold protected-target destruction, the loss of a whole project folder or database, force pushes, secret-file writes, and classified real-money purchases. Risk score alone does not trigger every hold, and ordinary project cleanup is not universally blocked. Review the <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/app/lib/guardrails/packs/catastrophe-only/policies.yml">actual rules</a> and your active Short List; additional policies can impose stricter decisions.</li>
+<li><strong>The default pack is narrowly scoped.</strong> New self-hosted organizations receive the catastrophe pack. Its named rules hold protected-target destruction, the loss of a whole project folder or database, server and mailbox deletes, force pushes, secret-file writes, and classified real-money purchases. Risk score alone does not trigger every hold, and ordinary project cleanup is not universally blocked. Review the <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/app/lib/guardrails/packs/catastrophe-only/policies.yml">actual rules</a> and your active Short List; additional policies can impose stricter decisions.</li>
 <li><strong>Sensitive actions require human approval, and the approval is one click.</strong> Approvals route to <code>/approvals</code>, the CLI, the mobile PWA at <code>/approve</code>, and any <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/approval-channels.md">approval channel</a> you configure. When one policy blows its interruption budget, per-action pings collapse into one flood banner with bulk-resolve. A repeat interruption can be retired at the card with "Allow, don't ask again", which writes a target-scoped, expiring, revocable grant rather than silencing anything. Pending approvals are never auto-resolved.</li>
 <li><strong>Decisions are recorded and outcome transitions are durable.</strong> A five-state finality machine distinguishes confirmed outcomes from <code>lost_confirmation</code>. Protocol-1 execution claims give one caller authority for one attempt, but they cannot prove whether an external effect completed after a response was lost. Unknown completion requires reconciliation or effect-specific idempotency before retry. Spec below and in <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/durable-execution-finality.md"><code>docs/architecture/durable-execution-finality.md</code></a>.</li>
 <li><strong>Interruption precision is calibrated, not guessed.</strong> A distribution-free controller (<a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/governance-core-theory.md"><code>/policies#calibration</code></a>, default preview) turns your approve/deny verdicts into a proven false-interruption bound. Shadow-first, then it loosens as well as tightens: below the calibrated threshold an approval request becomes a recorded warning instead, bounded by the riskiest action you have personally approved and retracted by a single deny. It never reaches <code>allow</code>, never touches a <code>block</code>, and never edits a policy — standing policy changes still route through human-ratified proposals.</li>

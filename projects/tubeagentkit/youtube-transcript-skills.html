@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tubeagentkit/youtube-transcript-skills — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="An Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video details and comments. The README…">
+<meta name="description" content="youtube-transcript-skills is an Agent Skill that lets AI agents fetch YouTube transcripts, search videos, and browse channels and playlists. It can also…">
 <link rel="canonical" href="https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills">
 <meta property="og:title" content="tubeagentkit/youtube-transcript-skills — Hermes Atlas">
-<meta property="og:description" content="An Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video details and comments. The README…">
+<meta property="og:description" content="youtube-transcript-skills is an Agent Skill that lets AI agents fetch YouTube transcripts, search videos, and browse channels and playlists. It can also…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills#software",
   "name": "youtube-transcript-skills",
-  "description": "An Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video details and comments. The README lists installation options for several agent runtimes and says transcript data comes from the getyoutubetranscript.com public API.",
+  "description": "youtube-transcript-skills is an Agent Skill that lets AI agents fetch YouTube transcripts, search videos, and browse channels and playlists. It can also retrieve transcript timestamps, comments, video details, and channel statistics through the getyoutubetranscript.com public API.",
   "url": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills",
   "codeRepository": "https://github.com/tubeagentkit/youtube-transcript-skills",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "tubeagentkit",
     "url": "https://github.com/tubeagentkit"
   },
-  "dateModified": "2026-12-31T16:22:34.000Z",
+  "dateModified": "2027-01-01T13:16:30.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Shell</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-31</span>
+    <span><span class="meta-label">updated</span>2027-01-01</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">An Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video details and comments. The README lists installation options for several agent runtimes and says transcript data comes from the getyoutubetranscript.com public API.</p>
+    <p class="summary-text">youtube-transcript-skills is an Agent Skill that lets AI agents fetch YouTube transcripts, search videos, and browse channels and playlists. It can also retrieve transcript timestamps, comments, video details, and channel statistics through the getyoutubetranscript.com public API.</p>
     <ul class="summary-highlights">
-      <li>Fetch transcripts in caption languages, with timestamps</li>
-      <li>Search YouTube and browse channels or playlists</li>
-      <li>Read comments, video details, and channel stats</li>
+      <li>Supports multiple caption languages and timestamped transcripts.</li>
+      <li>Installable through skills.sh, ClawHub, Gemini CLI, or Antigravity.</li>
+      <li>Includes a separate skill for turning tutorial concepts into Kling visuals.</li>
     </ul>
   </div>
 </section>
@@ -212,8 +212,8 @@ cp -r youtube-transcript-skills/skills/youtube-transcript ~/.config/opencode/ski
 <h4 id="readme-claude-app-nothing-to-install">Claude app: nothing to install</h4>
 <p>On claude.ai or Claude Desktop, a connector gives you the same YouTube tools without a terminal or an API key:</p>
 <ol>
-<li>In Claude, open <strong>Customize &gt; Connectors</strong>, click <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
-<li>Paste <code>https://getyoutubetranscript.com/api/mcp?signin=1</code> and click <strong>Continue</strong>. The <code>?signin=1</code> at the end makes Claude ask you to sign in.</li>
+<li>Open <strong><a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=GetYouTubeTranscript&amp;connectorUrl=https%3A%2F%2Fgetyoutubetranscript.com%2Fapi%2Fmcp%3Fsignin%3D1">Add to Claude</a></strong>: Claude shows its form with the address filled in. Or open it yourself: <strong>Customize &gt; Connectors</strong>, <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
+<li>Check that the address is exactly <code>https://getyoutubetranscript.com/api/mcp?signin=1</code> and click <strong>Continue</strong>. The <code>?signin=1</code> at the end makes Claude ask you to sign in.</li>
 <li>Claude shows <strong>OAuth</strong> as the sign-in method. Click <strong>Add</strong>, sign in, and click <strong>Allow</strong>.</li>
 </ol>
 <p>Then paste a video link and ask about it. <a href="https://getyoutubetranscript.com/integrations/claude?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=youtube-transcript-skills">Guide with example questions</a>. ChatGPT can <a href="https://getyoutubetranscript.com/integrations/chatgpt?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=youtube-transcript-skills">connect it too</a>: OpenAI's <a href="https://chatgpt.com/pricing/">pricing page</a> includes creating plugins on every paid plan it lists, not on Free (read 30 December 2026).</p>
@@ -431,7 +431,7 @@ the video. If there is nothing new, say so in one line.
 <tr>
 <td><code>402 PAYMENT_REQUIRED</code></td>
 <td>Out of credits</td>
-<td>Top up or upgrade at the <a href="https://getyoutubetranscript.com/dashboard?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=youtube-transcript-skills">dashboard</a> — don't retry the same call</td>
+<td>Pick a plan at the <a href="https://getyoutubetranscript.com/dashboard?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=youtube-transcript-skills">dashboard</a> (subscribers can also buy top-ups) and don't retry the same call</td>
 </tr>
 <tr>
 <td><code>404 VIDEO_UNAVAILABLE</code> / <code>TRANSCRIPT_NOT_FOUND</code> / <code>TRANSCRIPT_DISABLED</code></td>
@@ -528,7 +528,7 @@ Yes — see <a href="https://github.com/tubeagentkit/youtube-mcp">tubeagentkit/y
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/obra/superpowers">
-        <div class="stars">★ 346.7K</div>
+        <div class="stars">★ 346.8K</div>
         <div class="name"><span class="org">obra /</span> superpowers</div>
       </a>
       <a class="related-row" href="/projects/nexu-io/open-design">
@@ -536,7 +536,7 @@ Yes — see <a href="https://github.com/tubeagentkit/youtube-mcp">tubeagentkit/y
         <div class="name"><span class="org">nexu-io /</span> open-design</div>
       </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
-        <div class="stars">★ 38.4K</div>
+        <div class="stars">★ 38.5K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
       </a>
       <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
@@ -544,7 +544,7 @@ Yes — see <a href="https://github.com/tubeagentkit/youtube-mcp">tubeagentkit/y
         <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
       </a>
       <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
-        <div class="stars">★ 9.8K</div>
+        <div class="stars">★ 9.9K</div>
         <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/internet-court/internet-court-skill">

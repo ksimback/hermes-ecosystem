@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wjgoarxiv/lithermes — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="LitHermes is an add-on for Hermes Agent activated by starting a request with or ending it with `lit`. It tracks task goals and test-command results, flags…">
+<meta name="description" content="LitHermes is an add-on for Hermes Agent activated by putting `lit` before or after a request. It records task completion criteria, tracks test commands and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta property="og:description" content="LitHermes is an add-on for Hermes Agent activated by starting a request with or ending it with `lit`. It tracks task goals and test-command results, flags…">
+<meta property="og:description" content="LitHermes is an add-on for Hermes Agent activated by putting `lit` before or after a request. It records task completion criteria, tracks test commands and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wjgoarxiv/lithermes#software",
   "name": "lithermes",
-  "description": "LitHermes is an add-on for Hermes Agent activated by starting a request with or ending it with `lit`. It tracks task goals and test-command results, flags evidence made stale by later file changes, and provides commands for planning, reviewing work, research, status, and saving a handoff note to `HANDOFF.md`.",
+  "description": "LitHermes is an add-on for Hermes Agent activated by putting `lit` before or after a request. It records task completion criteria, tracks test commands and whether their results remain valid after code changes, and reports what was checked or is still missing.",
   "url": "https://hermesatlas.com/projects/wjgoarxiv/lithermes",
   "codeRepository": "https://github.com/wjgoarxiv/lithermes",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "wjgoarxiv",
     "url": "https://github.com/wjgoarxiv"
   },
-  "dateModified": "2027-01-01T05:58:30.000Z",
+  "dateModified": "2027-01-01T12:16:14.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LitHermes is an add-on for Hermes Agent activated by starting a request with or ending it with `lit`. It tracks task goals and test-command results, flags evidence made stale by later file changes, and provides commands for planning, reviewing work, research, status, and saving a handoff note to `HANDOFF.md`.</p>
+    <p class="summary-text">LitHermes is an add-on for Hermes Agent activated by putting `lit` before or after a request. It records task completion criteria, tracks test commands and whether their results remain valid after code changes, and reports what was checked or is still missing.</p>
     <ul class="summary-highlights">
-      <li>Tracks task criteria and observed test results.</li>
-      <li>Flags test evidence made stale by later changes.</li>
-      <li>Includes planning, review, research, and handoff commands.</li>
+      <li>Includes `lit plan`, `lit research`, and `/review-work` commands.</li>
+      <li>Can save a result and next step to `HANDOFF.md`.</li>
+      <li>Install requires Hermes Agent 0.21.3 or later and Node.js 18 or later.</li>
     </ul>
   </div>
 </section>
@@ -183,7 +183,7 @@
 <li>Quit the Hermes CLI and start it again. If you run a gateway, which connects Hermes to a messenger such as Telegram, restart that too. Hermes loads a new plugin only when it starts. There is nothing else to approve.</li>
 <li>Open a project and put <code>lit</code> in front of your next request.</li>
 </ol>
-<p>If you have no icon font, the installer adds a small one without asking (macOS and Linux). To install with no questions at all, add <code>--yes --no-style</code>: <code>npx @litfamily/lithermes@latest install --yes --no-style</code> keeps the models, skin and reply style you already have. This page describes <code>@litfamily/lithermes@1.1.27</code>.</p>
+<p>If you have no icon font, the installer adds a small one without asking (macOS and Linux). To install with no questions at all, add <code>--yes --no-style</code>: <code>npx @litfamily/lithermes@latest install --yes --no-style</code> keeps the models, skin and reply style you already have. This page describes <code>@litfamily/lithermes@1.1.29</code>.</p>
 <p><a href="https://github.com/wjgoarxiv/lithermes/blob/HEAD/docs/install.md">Every install option, and a trial profile</a> · <a href="https://github.com/wjgoarxiv/lithermes/blob/HEAD/docs/reference.md#what-lithermes-puts-where">every folder it writes to</a> · <a href="https://github.com/wjgoarxiv/lithermes/blob/HEAD/docs/install.md#hand-the-install-to-a-coding-agent">a prompt for your coding agent</a>, which shows you the changes and waits for your yes</p>
 <p align="center">
 <a href="https://www.npmjs.com/package/@litfamily/lithermes"><img src="https://img.shields.io/npm/v/%40litfamily%2Flithermes?style=flat-square&amp;label=npm&amp;labelColor=080d14&amp;color=ff6337" alt="npm version" loading="lazy" decoding="async"></a>
@@ -403,15 +403,15 @@
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 457</div>
+        <div class="stars">★ 458</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/electricsheephq/heartbeat2">
-        <div class="stars">★ 428</div>
+        <div class="stars">★ 427</div>
         <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
       <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
-        <div class="stars">★ 407</div>
+        <div class="stars">★ 406</div>
         <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
