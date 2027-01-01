@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>bluechatbox/hermes-bluechatbox — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="hermes-bluechatbox connects a Hermes agent to BlueChatBox for one-to-one and group chats. It supports messages, media, scheduled jobs, and optional end-to-end…">
+<meta name="description" content="This plugin connects a Hermes agent to BlueChatBox for one-to-one and group chats. It supports text, files, photos, voice notes, scheduled jobs, and optional…">
 <link rel="canonical" href="https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox">
 <meta property="og:title" content="bluechatbox/hermes-bluechatbox — Hermes Atlas">
-<meta property="og:description" content="hermes-bluechatbox connects a Hermes agent to BlueChatBox for one-to-one and group chats. It supports messages, media, scheduled jobs, and optional end-to-end…">
+<meta property="og:description" content="This plugin connects a Hermes agent to BlueChatBox for one-to-one and group chats. It supports text, files, photos, voice notes, scheduled jobs, and optional…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox#software",
   "name": "hermes-bluechatbox",
-  "description": "hermes-bluechatbox connects a Hermes agent to BlueChatBox for one-to-one and group chats. It supports messages, media, scheduled jobs, and optional end-to-end encryption, with setup and management commands provided through Hermes.",
+  "description": "This plugin connects a Hermes agent to BlueChatBox for one-to-one and group chats. It supports text, files, photos, voice notes, scheduled jobs, and optional end-to-end encryption.",
   "url": "https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox",
   "codeRepository": "https://github.com/bluechatbox/hermes-bluechatbox",
   "applicationCategory": "CommunicationApplication",
@@ -56,7 +56,7 @@
     "name": "bluechatbox",
     "url": "https://github.com/bluechatbox"
   },
-  "dateModified": "2026-12-30T10:00:51.000Z",
+  "dateModified": "2027-01-01T19:23:56.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -91,7 +91,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">348·repos</span>
-    <span id="meta-version">hermes·v1.1.2</span>
+    <span id="meta-version">hermes·v1.1.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-30</span>
+    <span><span class="meta-label">updated</span>2027-01-01</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-bluechatbox connects a Hermes agent to BlueChatBox for one-to-one and group chats. It supports messages, media, scheduled jobs, and optional end-to-end encryption, with setup and management commands provided through Hermes.</p>
+    <p class="summary-text">This plugin connects a Hermes agent to BlueChatBox for one-to-one and group chats. It supports text, files, photos, voice notes, scheduled jobs, and optional end-to-end encryption.</p>
     <ul class="summary-highlights">
-      <li>Connects a Hermes agent to a BlueChatBox account</li>
-      <li>Supports group chats, side chats, and scheduled jobs</li>
-      <li>Offers optional MLS-based end-to-end encryption</li>
+      <li>Connects an agent to a BlueChatBox account.</li>
+      <li>Supports group chats and scheduled job delivery.</li>
+      <li>Offers optional MLS-based end-to-end encryption.</li>
     </ul>
   </div>
 </section>
@@ -171,16 +171,17 @@
 contact: a 1-1 chat where you message it like a friend, with photos, files and voice notes in both
 directions. It can also message you first, for example with the results of a scheduled job.</p>
 <h3 id="readme-set-up">Set up</h3>
-<pre><code class="language-bash">hermes plugins install bluechatbox/hermes-bluechatbox
-hermes plugins enable bluechatbox
+<pre><code class="language-bash">hermes plugins install bluechatbox/hermes-bluechatbox --enable
 hermes bluechatbox connect
-hermes gateway restart        # or start it: hermes gateway
 </code></pre>
 <p><code>hermes bluechatbox connect</code> asks for a name for your agent and for your BlueChatBox username or
 email. BlueChatBox then sends a request to your phone: tap <strong>Approve</strong>, confirm "Is this you?" in
-the terminal, and your agent's chat appears in BlueChatBox. It says hello.</p>
+the terminal, and your agent's chat appears in BlueChatBox.</p>
+<p>Hermes takes in a new messenger when its gateway starts, so <code>connect</code> then offers to restart the gateway, or to start
+it. It never does that without asking, and if Hermes is working on something, Hermes shows you what and asks again.
+Your agent says hello once it's ready to answer.</p>
 <p>No BlueChatBox account yet? Get the free app at <a href="https://bluechatbox.com">https://bluechatbox.com</a>, or press Enter at the
-username prompt and open the link it prints instead.</p>
+username prompt and scan the code with your phone, or open the link above it.</p>
 <p>The gateway needs to be running for your agent to receive and answer messages, the same as for
 Telegram or Discord. Messages you send while it's off are answered when it starts again.</p>
 <h3 id="readme-commands">Commands</h3>
@@ -346,11 +347,11 @@ telemetry.</li>
         <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
       </a>
       <a class="related-row" href="/projects/fishaudio/fish-audio-hermes">
-        <div class="stars">★ 367</div>
+        <div class="stars">★ 366</div>
         <div class="name"><span class="org">fishaudio /</span> fish-audio-hermes</div>
       </a>
       <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">
-        <div class="stars">★ 243</div>
+        <div class="stars">★ 242</div>
         <div class="name"><span class="org">Azheyc /</span> agent-browser-mcp</div>
       </a>
       <a class="related-row" href="/projects/sandbaseai/cli">

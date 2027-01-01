@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>runta-dev/clawshell — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="ClawShell is a security-privileged process that acts as a safety harness for the Hermes Agent ecosystem by protecting sensitive credentials and PII. It…">
+<meta name="description" content="ClawShell is a security-privileged process for OpenClaw and Hermes Agent that maps virtual API keys to real provider keys and scans HTTP request and response…">
 <link rel="canonical" href="https://hermesatlas.com/projects/runta-dev/clawshell">
 <meta property="og:title" content="runta-dev/clawshell — Hermes Atlas">
-<meta property="og:description" content="ClawShell is a security-privileged process that acts as a safety harness for the Hermes Agent ecosystem by protecting sensitive credentials and PII. It…">
+<meta property="og:description" content="ClawShell is a security-privileged process for OpenClaw and Hermes Agent that maps virtual API keys to real provider keys and scans HTTP request and response…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/runta-dev/clawshell">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/runta-dev/clawshell#software",
   "name": "clawshell",
-  "description": "ClawShell is a security-privileged process that acts as a safety harness for the Hermes Agent ecosystem by protecting sensitive credentials and PII. It functions as a proxy between the agent and upstream LLM providers, swapping virtual keys for real ones stored in a restricted directory to ensure the agent never has direct access to credentials. The system performs Data Loss Prevention (DLP) scanning to redact or block sensitive information in request and response bodies. Additionally, it…",
+  "description": "ClawShell is a security-privileged process for OpenClaw and Hermes Agent that maps virtual API keys to real provider keys and scans HTTP request and response bodies for sensitive data. It also supports sender-based email filtering, OAuth authentication for Codex/ChatGPT, and runtime statistics.",
   "url": "https://hermesatlas.com/projects/runta-dev/clawshell",
   "codeRepository": "https://github.com/runta-dev/clawshell",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "runta-dev",
     "url": "https://github.com/runta-dev"
   },
-  "dateModified": "2026-07-13T18:45:51.000Z",
+  "dateModified": "2027-01-01T17:03:59.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -90,8 +90,8 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">347·repos</span>
-    <span id="meta-version">hermes·v1.1.2</span>
+    <span id="meta-count">348·repos</span>
+    <span id="meta-version">hermes·v1.1.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Rust</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-07-13</span>
+    <span><span class="meta-label">updated</span>2027-01-01</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">ClawShell is a security-privileged process that acts as a safety harness for the Hermes Agent ecosystem by protecting sensitive credentials and PII. It functions as a proxy between the agent and upstream LLM providers, swapping virtual keys for real ones stored in a restricted directory to ensure the agent never has direct access to credentials. The system performs Data Loss Prevention (DLP) scanning to redact or block sensitive information in request and response bodies. Additionally, it provides secure email isolation through IMAP sender filtering and supports OAuth-based authentication for providers like OpenAI.</p>
+    <p class="summary-text">ClawShell is a security-privileged process for OpenClaw and Hermes Agent that maps virtual API keys to real provider keys and scans HTTP request and response bodies for sensitive data. It also supports sender-based email filtering, OAuth authentication for Codex/ChatGPT, and runtime statistics.</p>
     <ul class="summary-highlights">
-      <li>Maps virtual keys to real credentials stored in protected Unix directories</li>
-      <li>Scans and redacts PII in request and response bodies via regex</li>
-      <li>Enforces sender-based email filtering for secure mailbox access</li>
+      <li>Stores real API keys in a privileged config directory.</li>
+      <li>Can block or redact configured sensitive-data patterns in requests.</li>
+      <li>Supports sender filtering for Gmail, Outlook, and manually configured IMAP.</li>
     </ul>
   </div>
 </section>
@@ -327,7 +327,7 @@ sudo clawshell migrate-config
 sudo clawshell config --edit   # open in $EDITOR
 </code></pre>
 <p>A minimal config looks like this:</p>
-<pre><code class="language-toml">version = "0.2.1"
+<pre><code class="language-toml">version = "0.2.2"
 log_level = "info"
 
 [server]
