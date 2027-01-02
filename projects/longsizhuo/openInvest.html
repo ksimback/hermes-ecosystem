@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>longsizhuo/openInvest — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="openInvest provides investment decision and portfolio-management tools for existing AI agents through Hosted MCP, local MCP, or CLI modes. It supports…">
+<meta name="description" content="openInvest provides an investment decision engine for existing AI agents through hosted or self-hosted MCP and plugin options. It supports portfolio-ledger…">
 <link rel="canonical" href="https://hermesatlas.com/projects/longsizhuo/openInvest">
 <meta property="og:title" content="longsizhuo/openInvest — Hermes Atlas">
-<meta property="og:description" content="openInvest provides investment decision and portfolio-management tools for existing AI agents through Hosted MCP, local MCP, or CLI modes. It supports…">
+<meta property="og:description" content="openInvest provides an investment decision engine for existing AI agents through hosted or self-hosted MCP and plugin options. It supports portfolio-ledger…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/longsizhuo/openInvest">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/longsizhuo/openInvest#software",
   "name": "openInvest",
-  "description": "openInvest provides investment decision and portfolio-management tools for existing AI agents through Hosted MCP, local MCP, or CLI modes. It supports portfolio tracking and bookkeeping, investment committee workflows, performance analysis, and auditable decision records.",
+  "description": "openInvest provides an investment decision engine for existing AI agents through hosted or self-hosted MCP and plugin options. It supports portfolio-ledger management, investment decision records, and a multi-stage committee process; hosted MCP lets connected agents share a ledger and decision trail.",
   "url": "https://hermesatlas.com/projects/longsizhuo/openInvest",
   "codeRepository": "https://github.com/longsizhuo/openInvest",
   "applicationCategory": "BusinessApplication",
@@ -55,7 +55,7 @@
     "name": "longsizhuo",
     "url": "https://github.com/longsizhuo"
   },
-  "dateModified": "2027-01-01T20:39:36.000Z",
+  "dateModified": "2027-01-02T05:58:01.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -132,7 +132,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     
     
-    <span><span class="meta-label">updated</span>2027-01-01</span>
+    <span><span class="meta-label">updated</span>2027-01-02</span>
   </div>
 
   <div class="actions">
@@ -149,11 +149,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">openInvest provides investment decision and portfolio-management tools for existing AI agents through Hosted MCP, local MCP, or CLI modes. It supports portfolio tracking and bookkeeping, investment committee workflows, performance analysis, and auditable decision records.</p>
+    <p class="summary-text">openInvest provides an investment decision engine for existing AI agents through hosted or self-hosted MCP and plugin options. It supports portfolio-ledger management, investment decision records, and a multi-stage committee process; hosted MCP lets connected agents share a ledger and decision trail.</p>
     <ul class="summary-highlights">
-      <li>Connects with AI clients through Hosted MCP.</li>
-      <li>Tracks holdings, cashflows, and portfolio performance.</li>
-      <li>Maintains Git-backed audit records.</li>
+      <li>Connects with agents including Claude Code, Codex, Hermes, and OpenClaw.</li>
+      <li>Supports portfolio bookkeeping, status checks, and rebalancing plans.</li>
+      <li>Hosted MCP provides OAuth sign-in and a shared ledger.</li>
     </ul>
   </div>
 </section>
@@ -194,6 +194,17 @@ claude mcp add --transport http openinvest https://openinvest.involutionhell.com
 # Codex (complete browser OAuth when prompted)
 codex mcp add openinvest --url https://openinvest.involutionhell.com/mcp
 </code></pre>
+<p><strong>Cline CLI</strong> (new connections only)</p>
+<pre><code class="language-bash">cline mcp add openinvest https://openinvest.involutionhell.com/mcp --transport http --yes
+</code></pre>
+<p>If you already have an openInvest connection in <a href="https://docs.cline.bot/mcp/mcp-overview">Cline</a>, keep it.
+For a new connection, use the command above or choose <strong>Remote Servers</strong> and
+<strong>Streamable HTTP</strong> with the same URL. Run <code>cline mcp</code>, select the server
+and complete OAuth in your browser. Retry authorization on the existing
+connection if sign-in fails.</p>
+<p>For a read-only check, ask Cline to call only <code>doctor</code> and stop.
+<code>ready</code> means the ledger is initialized. <code>needs_setup</code> confirms the connection
+works and the ledger still needs initialization.</p>
 <details>
 <summary>Cursor, ChatGPT, Hermes &amp; Bearer-token clients</summary>
 
@@ -242,11 +253,12 @@ codex plugin add invest@openinvest
 hermes plugins install openinvest --enable
 
 # OpenClaw
-openclaw plugins install clawhub:openinvest
+openclaw plugins install clawhub:@longsizhuo/openinvest
 
-# Any local stdio MCP client
-claude mcp add openinvest -e INVEST_HOME=~/openInvest -- uvx openinvest-mcp
+# Claude Code (stdio MCP)
+claude mcp add --env INVEST_HOME="$HOME/openInvest" --transport stdio openinvest -- uvx --from openinvest openinvest-mcp
 </code></pre>
+<p>For OpenClaw, the <code>@longsizhuo/</code> prefix selects the plugin bundle. The unqualified name can select a standalone skill. The bundle includes a hosted MCP configuration. Check the publisher and <a href="https://docs.openclaw.ai/cli/plugins/install">requested permissions</a> before approving. Keep any existing local connection.</p>
 <p>For full self-hosting setup and LLM provider configuration (DeepSeek by default, or any OpenAI-compatible API), see <a href="https://github.com/longsizhuo/openInvest/blob/HEAD/docs/QUICK_START.md">docs/QUICK_START.md</a> and <a href="https://github.com/longsizhuo/openInvest-docs/blob/main/wiki/22-configuration.md">docs/wiki/22-configuration.md</a>.</p>
 <p><strong>Serverless (GitHub Actions)</strong></p>
 <p>Fork this repository as <strong>Private</strong> (workflow commits holdings and verdicts back to the repo—a public fork will leak your financial data). Initialize <code>memory/</code> locally (<code>git add -f memory/</code>), add <code>LLM_API_KEY</code> (or <code>DEEPSEEK_API_KEY</code>), <code>EMAIL_SENDER</code>, <code>EMAIL_PASSWORD</code>, and <code>DIGEST_EMAIL_TO</code> to repository Secrets, then enable the <code>daily-report</code> workflow (runs daily at 10:00 CST).</p>

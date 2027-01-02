@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hashgraph-online/hol-guard#software",
   "name": "hol-guard",
-  "description": "HOL Guard is a local-first security layer for AI agents, tools, plugins, skills, MCP servers, and package installs. It reviews exposed agent actions, such as shell commands, file access, package installs, and MCP tool calls, and can allow, block, or request approval based on policy. It includes a CLI and local dashboard; optional Guard Cloud adds shared history, team policy, and fleet management.",
+  "description": "HOL Guard is a local-first security layer for AI agents, tools, plugins, skills, MCP servers, and package installs. It reviews exposed agent actions, such as shell commands, file access, package installs, and MCP tool calls, to detect risks and allow, block, or request approval according to policy. It includes a CLI and local dashboard; optional Guard Cloud adds shared history, team policy, and fleet management.",
   "url": "https://hermesatlas.com/projects/hashgraph-online/hol-guard",
   "codeRepository": "https://github.com/hashgraph-online/hol-guard",
   "applicationCategory": "DeveloperApplication",
@@ -56,13 +56,13 @@
     "name": "hashgraph-online",
     "url": "https://github.com/hashgraph-online"
   },
-  "dateModified": "2027-01-02T01:28:41.000Z",
+  "dateModified": "2027-01-02T06:48:06.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1325
+    "userInteractionCount": 1329
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HOL Guard is a local-first security layer for AI agents, tools, plugins, skills, MCP servers, and package installs. It reviews exposed agent actions, such as shell commands, file access, package installs, and MCP tool calls, and can allow, block, or request approval based on policy. It includes a CLI and local dashboard; optional Guard Cloud adds shared history, team policy, and fleet management.</p>
+    <p class="summary-text">HOL Guard is a local-first security layer for AI agents, tools, plugins, skills, MCP servers, and package installs. It reviews exposed agent actions, such as shell commands, file access, package installs, and MCP tool calls, to detect risks and allow, block, or request approval according to policy. It includes a CLI and local dashboard; optional Guard Cloud adds shared history, team policy, and fleet management.</p>
     <ul class="summary-highlights">
-      <li>Detects secret exposure, destructive operations, prompt injection, and supply-chain risks</li>
-      <li>CLI and local dashboard for approvals and decision history</li>
-      <li>Optional Guard Cloud offers team policy and fleet management</li>
+      <li>Reviews agent actions before they run</li>
+      <li>Supports local CLI and dashboard</li>
+      <li>Optional cloud features include team policy</li>
     </ul>
   </div>
 </section>
@@ -433,6 +433,18 @@ jobs:
 <p>For Cisco MCP analysis, use the repository's <a href="https://github.com/hashgraph-online/hol-guard/blob/HEAD/Dockerfile">Docker image</a> or the <code>cisco-mcp</code> dependency group:</p>
 <pre><code class="language-bash">uv sync --extra dev --extra cisco --group cisco-mcp --python 3.13
 uv run plugin-scanner scan . --cisco-skill-scan on --cisco-mcp-scan on
+</code></pre>
+<p>Native scanner reports require the matching native HOL Guard wheel. If your
+platform receives the universal package from PyPI, run <code>hol-guard doctor --repair</code>
+to install the verified platform wheel before scanning.</p>
+<p>On a Linux x86_64 checkout with the repository's Rust/uv toolchain, musl target,
+<code>musl-tools</code>, <code>jq</code>, and Docker installed, build the matching native wheel and
+image together with <code>bash scripts/ci/build_container_image.sh -t hol-guard:local</code>.</p>
+<p>The published container includes the source-bound Linux native wheel. To build the
+image locally, place the matching Linux native wheel for the checkout in
+<code>native-dist/</code> (the release wheel build produces it), then run:</p>
+<pre><code class="language-bash">docker build --build-arg GUARD_SOURCE_SHA="$(git rev-parse HEAD)" \
+  --build-arg GUARD_VERSION="$(python scripts/sync_repo_version.py --check)" .
 </code></pre>
 <p>The published <code>cisco</code> extra provides skill scanning; the separate <code>cisco-mcp</code> group supplies the MCP scanner. Dependency versions and Python constraints are maintained in <a href="https://github.com/hashgraph-online/hol-guard/blob/HEAD/pyproject.toml"><code>pyproject.toml</code></a>.</p>
 <h3 id="readme-ecosystem-support">Ecosystem Support</h3>
@@ -843,7 +855,7 @@ uv build
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/colbymchenry/codegraph">
-        <div class="stars">★ 81.6K</div>
+        <div class="stars">★ 81.7K</div>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
       <a class="related-row" href="/projects/junhoyeo/tokscale">
@@ -863,7 +875,7 @@ uv build
         <div class="name"><span class="org">bergside /</span> typeui</div>
       </a>
       <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 919</div>
+        <div class="stars">★ 918</div>
         <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">

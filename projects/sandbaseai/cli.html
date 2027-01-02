@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>sandbaseai/cli — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. It lets users search a catalog of models…">
+<meta name="description" content="SandBase CLI connects AI clients to SandBase models and data APIs through the Model Context Protocol. It lets users search a catalog of models and APIs,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:title" content="sandbaseai/cli — Hermes Atlas">
-<meta property="og:description" content="SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. It lets users search a catalog of models…">
+<meta property="og:description" content="SandBase CLI connects AI clients to SandBase models and data APIs through the Model Context Protocol. It lets users search a catalog of models and APIs,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/sandbaseai/cli#software",
   "name": "cli",
-  "description": "SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. It lets users search a catalog of models and APIs, inspect pricing, and track runs from the terminal.",
+  "description": "SandBase CLI connects AI clients to SandBase models and data APIs through the Model Context Protocol. It lets users search a catalog of models and APIs, inspect prices, track runs, and discover or call APIs from a terminal.",
   "url": "https://hermesatlas.com/projects/sandbaseai/cli",
   "codeRepository": "https://github.com/sandbaseai/cli",
   "applicationCategory": "CommunicationApplication",
@@ -56,7 +56,7 @@
     "name": "sandbaseai",
     "url": "https://github.com/sandbaseai"
   },
-  "dateModified": "2027-01-02T01:33:43.000Z",
+  "dateModified": "2027-01-02T06:39:38.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. It lets users search a catalog of models and APIs, inspect pricing, and track runs from the terminal.</p>
+    <p class="summary-text">SandBase CLI connects AI clients to SandBase models and data APIs through the Model Context Protocol. It lets users search a catalog of models and APIs, inspect prices, track runs, and discover or call APIs from a terminal.</p>
     <ul class="summary-highlights">
-      <li>Connects 27 AI clients through the Model Context Protocol.</li>
-      <li>Searches a catalog of 8,500+ models and APIs.</li>
-      <li>Includes commands to inspect pricing and track runs.</li>
+      <li>README says it connects 27 AI clients.</li>
+      <li>Catalog search is available without signing in.</li>
+      <li>Local CLI and MCP setup requires Node.js 20 or newer.</li>
     </ul>
   </div>
 </section>
@@ -183,7 +183,8 @@
 
 <p align="center">
   <a href="https://sandbaseai.github.io/cli/#install">Install CLI</a> ·
-  <a href="https://sandbaseai.github.io/cli/guides/">Find your client</a> ·
+  <a href="https://sandbaseai.github.io/cli/guides/">Connect MCP tools</a> ·
+  <a href="https://github.com/sandbaseai/cli#use-sandbase-as-your-agents-model-provider">Configure a model</a> ·
   <a href="https://sandbaseai.github.io/cli/catalog/">Search without sign-in</a>
 </p>
 
@@ -222,19 +223,23 @@ with specialized model gateways.</p>
 <p>Paste this into your agent and let it do the rest:</p>
 <pre><code>set up https://www.sandbase.ai/SKILL.md
 </code></pre>
-<p>It reads the SandBase Skill, runs <code>connect</code> itself, and asks you to approve one browser sign-in. Prefer to drive it yourself:</p>
-<pre><code class="language-sh">npm install -g @sandbaseai/cli@latest
-sandbase --version
+<p>It reads the SandBase Skill, runs <code>connect</code> itself, and asks you to approve one browser sign-in.</p>
+<p><strong>Preview setup first</strong> with Node.js 20+. The first run may download the CLI. It needs no global install and won’t sign you in or change your settings.</p>
+<pre><code class="language-sh">npx -y @sandbaseai/cli@latest catalog --client codex
 </code></pre>
 <details>
 <summary>Windows PowerShell · Preview Codex setup without a global install</summary>
 
-<p>The first run may download the CLI. This only prints commands, without signing in or editing your configuration.</p>
 <pre><code class="language-powershell">npx.cmd -y @sandbaseai/cli@latest catalog --client codex
 </code></pre>
 <p>If PowerShell blocks <code>npx.ps1</code>, use <code>npx.cmd</code>. <a href="https://sandbaseai.github.io/cli/windows/?client=codex#try">Check Node.js and installation permissions</a></p>
 </details>
 
+<p>For another client, replace <code>codex</code> with its full name, such as <code>"Claude Code"</code>. To connect, copy the command from the preview. It includes the required client ID.</p>
+<p>For a global install, use npm or Homebrew.</p>
+<pre><code class="language-sh">npm install -g @sandbaseai/cli@latest
+sandbase --version
+</code></pre>
 <p>If a mirror returns <code>E404</code> for the CLI archive and your network permits public npm access, retry the installation with <code>npm install -g --registry=https://registry.npmjs.org @sandbaseai/cli@latest</code>. This leaves your registry settings unchanged. Run <code>sandbase --version</code> to verify the install.</p>
 <p>Or install the official Homebrew formula on macOS or Linux:</p>
 <pre><code class="language-sh">brew install sandbaseai/tap/sandbaseai-cli
@@ -246,7 +251,8 @@ sandbase --version
 <p><strong><a href="https://sandbaseai.github.io/cli/#connect">Choose one client</a></strong> · Example for MiniMax Code</p>
 <pre><code class="language-sh">sandbase connect --client minimax-code
 </code></pre>
-<p><strong>Alternatively, set up eligible detected clients automatically</strong></p>
+<p><strong>Automatic setup</strong> can configure multiple detected clients and install local Skills before browser sign-in. Use <code>--client</code> to target just one client.</p>
+<p>With CLI v0.3.52+, run <code>sandbase connect --dry-run</code> first to see candidates. It runs client detection commands without signing in, installing Skills or writing SandBase configuration.</p>
 <pre><code class="language-sh">sandbase connect
 </code></pre>
 <p>Approve the browser sign-in. If no browser opens, use the printed link on a trusted device. Restart the client and start a new session to load the SandBase tools.</p>
@@ -481,6 +487,43 @@ sandbase inspect sandbase_twitter_web_search_timeline
 </code></pre>
 <p>Discovery and inspection do not start billable work. Review the inputs and current price before using <code>sandbase run</code>. Upgrade through the same method you installed with: npm users can repeat the <a href="#readme-setup">npm install command</a>; Homebrew users run <code>brew update</code>, then <code>brew upgrade sandbaseai/tap/sandbaseai-cli</code>. Avoid mixing both installation methods. <a href="https://sandbaseai.github.io/cli/#upgrade">Still seeing an older version after upgrading?</a></p>
 <p>After upgrading, run <code>sandbase setup</code> and check your client (for Codex, use <code>sandbase doctor --client codex</code>), then restart your AI client or open a new session. Complete any requested sign-in in your browser. Without a local AI client, obtain an <a href="https://www.sandbase.ai/console/keys">API key</a>, supply it as <code>SANDBASE_API_KEY</code>, and use terminal commands directly. Keep the run ID for async work and resume with <code>sandbase runs get -r &lt;run_id&gt; -w</code> instead of submitting it again.</p>
+<h3 id="readme-use-sandbase-as-your-agents-model-provider">Use SandBase as your agent's model provider</h3>
+<p>Set <code>SANDBASE_API_KEY</code> in your shell or secret manager using a <a href="https://www.sandbase.ai/console/keys">workspace key</a>. The MCP login from <code>sandbase connect</code> does not grant model API access. Run <code>sandbase llm</code> in a terminal, press Space to select one or more clients, then search models by ID and review each change. The public price snapshot shows input and output rates per million tokens where available. Model families narrow the list but do not guarantee tool support.</p>
+<pre><code class="language-sh">sandbase llm list --json
+sandbase llm opencode --model deepseek/deepseek-v4.1-flash-1214 --default --dry-run
+</code></pre>
+<ul>
+<li><strong>Preview</strong> with <code>--dry-run</code> or discover with <code>list</code>. Both work offline. Detection checks executables, known installation directories and config files. A config or desktop app alone cannot launch a CLI.</li>
+<li><strong>Save</strong> with <code>sandbase llm codex --model openai/gpt-5.4-mini --add</code> to keep the default where supported, or <code>--default</code> to switch it. Use <code>codex --profile sandbase</code> after adding a Codex profile. Repeat with another model to switch. Use <code>--undo</code> before changing a managed default to add-only. In scripts, supply the client ID, model, mode and <code>--yes</code>. No prompts are sent to models during setup.</li>
+<li><strong>Launch</strong> with <code>--once</code> to use process options or a temporary home. Only launch trusted clients in trusted projects. Client activity can incur charges. Windows batch launchers need a native executable or WSL for this mode.</li>
+<li><strong>Optional billable test.</strong> Specify one agent. For example, <code>sandbase llm codex --test</code> sends one streaming request using the saved model. This checks the API directly. Restart the actual client to verify its local configuration.</li>
+<li><strong>Restore</strong> with <code>sandbase llm codex --undo</code> for Codex or replace <code>codex</code> with your agent ID. Files are written privately and the original configuration is backed up under <code>$SANDBASE_HOME/llm</code> (default <code>~/.sandbase/llm</code>). Treat backups as sensitive. Conflicts and manual edits to key-bearing files may require review. Restore before switching home directories or uninstalling.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Client IDs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Responses</td>
+<td><code>codex</code></td>
+</tr>
+<tr>
+<td>Anthropic Messages</td>
+<td><code>claude</code></td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td><code>gemini</code>, <code>antigravity</code></td>
+</tr>
+<tr>
+<td>Chat Completions</td>
+<td><code>opencode</code>, <code>dsh</code>, <code>openclaw</code>, <code>hermes</code>, <code>kilo</code>, <code>qwen</code>, <code>crush</code>, <code>droid</code>, <code>cline</code>, <code>aider</code>, <code>miniagent</code>, <code>continue</code>, <code>goose</code></td>
+</tr>
+</tbody></table>
+<p>Keep the key available to the client. Persistent Aider, Cline, Mini-Agent and Gemini CLI configurations store the key in plaintext in a private file. Use <code>--once</code> to avoid persistent key storage. For Continue, configure the <code>SANDBASE_API_KEY</code> secret. Antigravity needs Gemini environment settings as shown by the CLI. JSON5 syntax outside JSONC is normalized on write. For manual examples see the <a href="https://www.sandbase.ai/docs/guides/coding-agents">coding agents guide</a>.</p>
 <h3 id="readme-commands">Commands</h3>
 <h4 id="readme-cli-commands">CLI Commands</h4>
 <p>Run one command at a time. Replace <code>codex</code> with your client ID from the catalog.</p>
