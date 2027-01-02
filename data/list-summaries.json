@@ -38,7 +38,6 @@
       "MaxFreedomPollard/Compartment": "Compartment is an encrypted, offline memory vault for Hermes and MCP agents, keeping data—including embedding vectors—encrypted on disk. It combines vector and keyword retrieval and can connect to several agents and MCP clients.",
       "qualixar/superlocalmemory": "superlocalmemory provides shared, local-first agent memory with a native Hermes lifecycle plugin. Its hooks supply memories at session start and before relevant steps, while optional local models can search pictures and documents; imports can be undone with one click.",
       "tuancookiez-hub/HyAtlas-Memory": "HyAtlas-Memory is a Go-based layered memory server with local embeddings, a Hermes provider, and a dashboard. Its eight layers range from raw entries to entities and knowledge, and retired memories can be restored.",
-      "Sibyl-Labs/Sibyl-Memory": "Sibyl-Memory provides durable, file-based long-term memory for AI agents, storing memories in a local SQLite database and searching them with FTS5 rather than embeddings or a vector database. Its package family includes a Hermes adapter alongside CLI, MCP server, SDK, and LangGraph BaseStore options.",
       "agentscope-ai/ReMe": "ReMe turns conversations into searchable Markdown files, with indexes that can be rebuilt. It connects sessions from multiple agent harnesses and integrates with Hermes over HTTP or as an embedded backend; Shell and Python can operate on its `remefs://` paths.",
       "vshulcz/deja-vu": "Deja-vu searches existing session transcripts from 57 supported agents, giving coding agents a way to find context already recorded on disk. It also transfers goals and open work between agents and can sync encrypted session data over SSH.",
       "supermemoryai/supermemory": "Supermemory extracts facts from conversations, maintains user profiles, and provides hybrid search across memories and knowledge-base documents. It belongs on this list as an official Hermes Agent memory provider, with plugins, an MCP server, and an API.",
@@ -57,9 +56,10 @@
       "hermes-labs-ai/hermes-blind": "hermes-blind recovers the original goal from the first user turn of a long Claude Code or Codex session, so you can restate it before continuing. It works with local JSONL transcripts, offers a full mode that copies up to 4,000 characters, and includes an offline synthetic demo—making it a transcript-based option for recovering session intent.",
       "mnemosyne-oss/mnemosyne": "Mnemosyne stores and recalls information in a SQLite database, with CLI commands for memory operations and sync. It stands out for offering both MCP and direct Python SDK access to its memory system.",
       "yantrikos/yantrikdb-hermes-plugin": "YantrikDB registers as a Hermes memory plugin and explains each recall with scoring reasons. It also includes memory maintenance, contradiction tracking, and a self-directing gap-to-task loop.",
-      "itpartypattaya/hermes-dreaming": "Hermes Dreaming consolidates memory on a schedule, corroborating facts mentioned by humans on distinct days and screening candidates for secrets, prompt injection, and dated events. Its quiet-night option can skip waking the agent."
+      "itpartypattaya/hermes-dreaming": "Hermes Dreaming consolidates memory on a schedule, corroborating facts mentioned by humans on distinct days and screening candidates for secrets, prompt injection, and dated events. Its quiet-night option can skip waking the agent.",
+      "Sibyl-Labs/Sibyl-Memory": "Sibyl-Memory is a local-first, SQLite-backed system for durable, file-based long-term memory, with FTS5 search and no vector database or embeddings. Its five-package family shares one schema across the SDK, CLI, MCP server, Hermes adapter, and LangGraph BaseStore, making it a fit for using the same memory across those interfaces."
     },
-    "generatedAt": "2027-01-02T01:34:10.193Z",
+    "generatedAt": "2027-01-02T11:32:33.604Z",
     "version": 1
   },
   "top-skills": {
@@ -119,9 +119,9 @@
       "conorbronsdon/avoid-ai-writing": "Audits content for detectable AI-writing patterns, flags findings by severity, and reports suggested changes alongside items to check. Its bundled detector is calibrated for English, and it supports Claude Code, Codex, OpenClaw, and other compatible agents.",
       "wondelai/skills": "A cross-platform skills library for Claude Code and agentskills.io-compatible agents, with skills available through several agent plugin and skills installers. Its guided journeys save project state in the docs/ folder, making it a fit for workflows that benefit from documented progress.",
       "tubeagentkit/youtube-transcript-skills": "This project provides a YouTube skill for fetching timestamped transcripts, searching videos, and browsing channels and playlists, with support for multiple caption languages. It can be installed through several skill and agent tools, and includes a separate skill for turning tutorial concepts into Kling visuals.",
-      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns repositories, documentation, and developer discussions into agentskills.io-compliant skills, creating instruction files for AI agents and citing sources for documented exports. It belongs in this list as a skill-creation option that installs as a BMAD v7 module."
+      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns repositories, documentation, and developer discussions into agentskills.io-compliant skills by creating instruction files for AI agents. It cites sources for documented exports and records the source commit when cloning repositories, making its skill creation traceable to its inputs."
     },
-    "generatedAt": "2027-01-01T20:08:52.518Z",
+    "generatedAt": "2027-01-02T11:32:36.390Z",
     "version": 1
   },
   "deployment-options": {
@@ -141,9 +141,9 @@
       "aai-labs/agent-barn": "Agent Barn is an open-source control plane for configuring AI agents and managing their lifecycle on your own Kubernetes infrastructure. It tracks token use and spending per agent, and provides access controls, conversation history, and tool-call logs—making it a fit for deployments that need agent-level oversight and auditability.",
       "solomon2773/nora": "Nora is a self-hosted control plane for deploying and operating OpenClaw and Hermes agents on Docker or Kubernetes. It combines searchable logs, monitoring, metrics, and alert rules with REST, CLI, and MCP interfaces.",
       "xmbshwll/hermes-agent-docker": "This project provides a Docker sandbox image for Hermes Agent, built from the default `main` branch or a chosen Hermes branch or tag. Mounting `/home/agent/.hermes` retains state across runs; the README also notes that an official Hermes Agent Docker image is now available.",
-      "numtide/llm-agents.nix": "llm-agents.nix provides Nix packages for AI coding agents, including Hermes, with packages automatically updated daily. Its README lists command-line and desktop tools and shows how to run a package with `nix run github:numtide/llm-agents.nix#<package>`, making it a Nix-based option for accessing Hermes and other agents."
+      "numtide/llm-agents.nix": "llm-agents.nix packages AI coding agents and development tools, including Hermes, for use with Nix. It belongs in this list as a Nix-based option, with daily automatic updates and documented `nix run` commands for its listed tools."
     },
-    "generatedAt": "2027-01-01T15:10:53.317Z",
+    "generatedAt": "2027-01-02T11:32:40.328Z",
     "version": 1
   },
   "multi-agent-frameworks": {
@@ -221,7 +221,6 @@
       "outsourc-e/hermes-workspace": "This native web workspace brings Hermes Agent chat, a terminal, a memory browser, a skills manager, and an inspector panel together. Streaming chat supports multiple sessions and tool-call rendering, while users can browse, search, and edit memory and skills; Swarm Mode dispatches work by role to persistent workers.",
       "fathah/hermes-desktop": "Hermes Desktop is a GUI companion for setting up, configuring, and using Hermes Agent. It combines chat, session management, and profile switching with interfaces for memory, skills, tools, and scheduling.",
       "thomasbek3/hermes-bot-kit": "Hermes Bot Kit pairs an iMessage-style chat screen with a dockable noVNC remote-desktop pane for each bot’s cloud box or LAN machine. Its highlights also include light and dark themes, pinned bots, and the ability to reload desktop plugins after installation.",
-      "jazzyalex/agent-sessions": "Agent Sessions is a native macOS browser and cockpit for sessions from Hermes agents and other coding-agent CLIs, with search across local histories from 16 active agent formats and legacy Droid sessions. It also provides quota, token, and estimated API-equivalent cost views, plus session details when model, token, activity, or pricing data is recorded.",
       "nesquena/hermes-webui": "Hermes WebUI provides a browser-based chat interface for using Hermes Agent from the web or a phone. Session and workspace panels sit alongside composer controls for models, profiles, and workspaces, and the project includes setup instructions for remote access.",
       "Diabloluo/hermes-hud": "Hermes HUD is a local, read-only dashboard for observing Hermes Agent, with tabs for activity, costs, skills, and incidents. It reads core data without modifying it and can optionally send alerts to Telegram or Feishu.",
       "uzairansaruzi/hermex": "Hermex is a native SwiftUI iPhone app for driving a self-hosted Hermes agent, pairing with a hermes-webui server. It streams replies, thinking, and tool calls, and lets users browse workspace files, manage Git changes, and create scheduled tasks with run-history reviews.",
@@ -232,9 +231,11 @@
       "abundantbeing/hermes-browser-extension": "This browser sidebar extension connects the active browser context to a Hermes Agent runtime, making it a browser-based workspace rather than a standalone desktop or web dashboard. It supports Chromium and Firefox sidebars, connects to local, Hermes Cloud, or remote gateways, and includes agent chats, file attachments, and browser controls.",
       "farion1231/cc-switch": "CC Switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent, with support for Windows, macOS, and Linux. It belongs in this list as a multi-agent configuration workspace for managing API providers, MCP, Skills, and Prompts.",
       "sobadgirl/DayDayOS": "DayDayOS is a workspace-first web and Electron client for Hermes Agent, with tools to manage bots, skills, scheduled tasks, and connections. It organizes conversations, tasks, and project files in workspaces, where users can edit Markdown and .dbase files and preview multiple file formats.",
-      "Eynzof/Hermes-CN-Desktop": "Hermes-CN-Desktop is a Windows-first Chinese desktop app for Hermes Agent, with native apps also available for macOS and Linux x64. It brings chat, terminal access, and runtime management together, and includes Hermes-CN-Core and WanderMemory."
+      "Eynzof/Hermes-CN-Desktop": "Hermes-CN-Desktop is a Windows-first Chinese desktop app for Hermes Agent, with native apps also available for macOS and Linux x64. It brings chat, terminal access, and runtime management together, and includes Hermes-CN-Core and WanderMemory.",
+      "jazzyalex/agent-sessions": "Agent Sessions is a native macOS session browser and cockpit for Hermes agents and other coding-agent CLIs, with analytics and a Quota Meter for balances and session burn. Its search index is built locally, and the project says it does not upload session history; it requires macOS 14 or later.",
+      "IT-Dashboard-HQ/IT-Dashboard": "IT-Dashboard is a dashboard for managing your computer, network, and devices with AI agents, built on Hermes Agent. It shows devices, costs, ongoing work, and outages, while requiring your approval for critical changes; it supports English and German."
     },
-    "generatedAt": "2027-01-01T07:20:34.628Z",
+    "generatedAt": "2027-01-02T11:32:44.454Z",
     "version": 1
   }
 }
