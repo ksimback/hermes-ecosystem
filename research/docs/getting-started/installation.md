@@ -24,7 +24,7 @@ Bundled packages contain the agent, Python, supported dependencies, and prebuilt
 
 A `Hermes-Setup` bootstrap installer is different: it downloads a source installation and builds the desktop app. See [Hermes Desktop](/docs/user-guide/desktop).
 
-Stable has no separate remote-only download. To use Desktop with a Hermes backend on another machine, install one of the packages above and connect it from **Settings → Machines**; see [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend). Canary also offers **Hermes Light**, a remote-only app that asks for a connection on its welcome screen.
+Stable has no separate remote-only download. To use Desktop with a Hermes backend on another machine, install one of the packages above and connect it from **Settings → Machines**; see [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend). Canary also offers **Hermes Light**, a smaller app that asks for a remote connection on its welcome screen. On Linux you can add a local agent to it from the welcome screen or **Settings → Machines**. The agent updates with the app, and removing it keeps your chats, memory and settings.
 
 Desktop bundle OS requirements and fallbacks
 

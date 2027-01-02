@@ -110,7 +110,7 @@ Stable and Canary share your agents, configuration, and sessions. Canary can cha
 
 The default home is `~/.hermes/` on macOS and Linux and `%LOCALAPPDATA%\hermes\` on Windows, or the location set in `HERMES_HOME`. The backup covers that home and its named profiles, not just the active one. It skips folders that are symlinks or Windows junctions, so back up linked profiles separately. On an older Windows installation that still keeps its data in `%USERPROFILE%\.hermes\`, set it in PowerShell before running the backup: `$env:HERMES_HOME = "$env:USERPROFILE\.hermes"`.
 
-Download it from the [Canary downloads page](https://hermes-assets.nousresearch.com/releases/canary/index.html). Choose **Hermes Desktop** to run the agent on this computer. **Hermes Light** is a smaller app that only connects to an agent already running on another computer or server. To install Hermes Desktop:
+Download it from the [Canary downloads page](https://hermes-assets.nousresearch.com/releases/canary/index.html). Choose **Hermes Desktop** to run the agent on this computer. **Hermes Light** is a smaller app that connects to an agent already running on another computer or server. On Linux you can also add a local agent to it later. To install Hermes Desktop:
 
 -   **macOS (Apple Silicon, macOS 13 or later):** open the DMG and copy `Hermes Agent Canary.app` to Applications. In-app updates use the signed ZIP from `canary-mac.yml`.
 -   **Windows 11 22H2 or later (x64 or ARM64):** open [`canary.appinstaller`](https://hermes-assets.nousresearch.com/releases/win32/canary/canary.appinstaller) with Windows App Installer, which also delivers updates. Canary installs outside the Microsoft Store. The Store still manages updates for Stable if you installed it there.

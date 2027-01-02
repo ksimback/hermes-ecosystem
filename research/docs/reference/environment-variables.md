@@ -3276,9 +3276,9 @@ Override the Meta Model API endpoint.
 
 Optional credential for Keenable web search and page retrieval.
 
-`CONNECTOR_GATEWAY_URL`, `TOOL_GATEWAY_URL`
+`CONNECTOR_GATEWAY_URL`, `EVENTS_GATEWAY_URL`, `TOOL_GATEWAY_URL`
 
-Override the trusted origins for hosted connectors and the shared tool gateway, respectively. Leave unset for normal installations.
+Override the trusted origins for hosted connectors, events from connected apps and the shared tool gateway, respectively. Leave unset for normal installations.
 
 `HERMES_ANON_API_SECRET`
 
