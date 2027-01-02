@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its Python script checks conversations and stored memory, then presents proposals for the agent to apply through the regular memory tool; the script itself does not write memory, and quiet nights do not start the model.",
+  "description": "hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its Python script checks conversations and stored memory, then presents proposals for the agent to apply through the regular memory tool; the rules do not call an LLM or write memory themselves.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2027-01-01T19:13:27.000Z",
+  "dateModified": "2027-01-01T23:39:42.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -90,7 +90,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">348·repos</span>
+    <span id="meta-count">349·repos</span>
     <span id="meta-version">hermes·v1.1.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its Python script checks conversations and stored memory, then presents proposals for the agent to apply through the regular memory tool; the script itself does not write memory, and quiet nights do not start the model.</p>
+    <p class="summary-text">hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its Python script checks conversations and stored memory, then presents proposals for the agent to apply through the regular memory tool; the rules do not call an LLM or write memory themselves.</p>
     <ul class="summary-highlights">
-      <li>Corroborates facts mentioned by people on distinct days.</li>
+      <li>Corroborates facts mentioned by humans on distinct days.</li>
       <li>Screens candidates for secrets, prompt injection, and dated events.</li>
-      <li>Can report memory outcomes when enabled.</li>
+      <li>Can skip waking the agent on quiet nights.</li>
     </ul>
   </div>
 </section>
@@ -534,6 +534,14 @@ shared store. The trust rules do not change: chats in <code>trusted_chat_ids</co
 people, trust only the owner's chats.</p>
 <p>Optional live task-outcome reports and recorded retrieval explanations (no second text cache or model calls):
 <a href="https://github.com/itpartypattaya/hermes-dreaming/blob/HEAD/docs/experience.md">docs/experience.md</a>. These reports do not change trust or ranking.</p>
+<h4 id="readme-pitfalls-that-wait-to-become-notes">Pitfalls that wait to become notes</h4>
+<p><a href="https://github.com/itpartypattaya/hermes-field-notes">hermes-field-notes</a> 1.8.0 or later finds the pitfalls you mark in a
+log of your own. With <code>"note_candidates": {"enabled": true}</code> in <code>dreaming.json</code> each pass asks it how many wait for your
+decision (<code>hermes field-notes candidates</code>, no stdin, at most 60 s) and the report says so in one line: "3 pitfalls wait to
+become notes. Say «pitfalls»". Only the number is read, no text: the report may go to a group. The agent shows the texts
+when you ask, and you name the ones to keep. The line comes when more wait than the last time, else once a week, and only
+on a night that has something to report anyway. Without the plugin, or when it does not answer, the report is as it was. In
+apply mode <code>dream-apply.py</code> prints the line.</p>
 <h4 id="readme-facts-that-may-go-to-your-pc-the-fact-bridge">Facts that may go to your PC (the fact bridge)</h4>
 <p>holographic's fact bridge (holographic ≥ 0.49.0) passes facts between this store and holographic-memory on the owner's
 computer; a fact leaves only after its owner approved that exact text. When the plugin's configuration says a pair sends from here

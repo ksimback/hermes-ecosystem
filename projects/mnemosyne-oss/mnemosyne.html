@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>mnemosyne-oss/mnemosyne — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Mnemosyne is a memory layer for AI agents, installable as a Python package and backed by SQLite, with no external services required. The README documents MCP…">
+<meta name="description" content="Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. It can be used through a Python SDK, a command-line…">
 <link rel="canonical" href="https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne">
 <meta property="og:title" content="mnemosyne-oss/mnemosyne — Hermes Atlas">
-<meta property="og:description" content="Mnemosyne is a memory layer for AI agents, installable as a Python package and backed by SQLite, with no external services required. The README documents MCP…">
+<meta property="og:description" content="Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. It can be used through a Python SDK, a command-line…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne#software",
   "name": "mnemosyne",
-  "description": "Mnemosyne is a memory layer for AI agents, installable as a Python package and backed by SQLite, with no external services required. The README documents MCP and Python SDK use, CLI commands for storing and recalling memories, and integrations with several agent platforms.",
+  "description": "Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. It can be used through a Python SDK, a command-line interface, or MCP, and the README lists integrations with several agent platforms.",
   "url": "https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne",
   "codeRepository": "https://github.com/mnemosyne-oss/mnemosyne",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "mnemosyne-oss",
     "url": "https://github.com/mnemosyne-oss"
   },
-  "dateModified": "2027-01-01T18:16:16.000Z",
+  "dateModified": "2027-01-01T21:05:52.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -90,7 +90,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">348·repos</span>
+    <span id="meta-count">349·repos</span>
     <span id="meta-version">hermes·v1.1.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Mnemosyne is a memory layer for AI agents, installable as a Python package and backed by SQLite, with no external services required. The README documents MCP and Python SDK use, CLI commands for storing and recalling memories, and integrations with several agent platforms.</p>
+    <p class="summary-text">Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. It can be used through a Python SDK, a command-line interface, or MCP, and the README lists integrations with several agent platforms.</p>
     <ul class="summary-highlights">
-      <li>SQLite-backed memory with no external services required</li>
-      <li>Supports MCP clients and a Python SDK</li>
-      <li>Includes CLI commands for memory operations</li>
+      <li>Stores and recalls information in a SQLite database.</li>
+      <li>Provides CLI commands for memory operations and sync.</li>
+      <li>Supports MCP and direct Python SDK access.</li>
     </ul>
   </div>
 </section>
@@ -477,9 +477,10 @@ preserved.</p>
 <p>Direct reads with <code>beam.get(memory_id)</code>, <code>Mnemosyne.get()</code>, and MCP
 <code>mnemosyne_get</code> include the stored <code>channel_id</code> and <code>trust_tier</code> for working
 and episodic memories. These fields may be <code>None</code> in rows without recorded values.
-JSON export/import preserves both fields, including explicit <code>None</code> values.
+JSON export/import preserves both fields, including explicit <code>None</code> values, along
+with working and episodic <code>memory_type</code> and episodic degradation <code>tier</code>.
 Older exports without these keys retain the import defaults (<code>channel_id=None</code>,
-<code>trust_tier="STATED"</code>).</p>
+<code>trust_tier="STATED"</code>, <code>memory_type="unknown"</code>, <code>tier=1</code>).</p>
 <p>When consolidation uses an OpenAI-compatible LLM endpoint (<code>MNEMOSYNE_LLM_BASE_URL</code>),
 Markdown bullet facts in its summaries are preserved. Prompt/token cleanup and
 reasoning safeguards still apply; local GGUF bullet-echo cleanup is unchanged.</p>

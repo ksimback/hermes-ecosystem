@@ -1451,14 +1451,14 @@
     "auditedAt": "2026-07-14T21:37:29.864Z"
   },
   "yantrikos/yantrikdb-hermes-plugin": {
-    "summary": "YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It canonicalizes duplicate memories, tracks conflicts, and attaches scoring reasons to recalled results; it also supports memory maintenance and a self-directing gap-to-task loop.",
+    "summary": "YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It canonicalizes duplicates, tracks conflicts, ranks memories by recency, and includes a reason with each recalled result.",
     "highlights": [
-      "Default embedded backend; no separate server required.",
-      "Recall results include a why_retrieved reason.",
-      "Tracks conflicts and canonicalizes duplicate memories."
+      "Registers as a Hermes memory plugin.",
+      "Returns scoring reasons with recalled memories.",
+      "Includes memory maintenance and a self-directing gap-to-task loop."
     ],
-    "readmeHash": "6c94ffa937c941cb0a3a721be6f2acf9204136f772469b28e6223db917de8865",
-    "generatedAt": "2027-01-01T07:19:57.227Z",
+    "readmeHash": "4fc783e39ce9e8b58c0cb2e6081653857edc669754c74c9e2af35986bb22fefe",
+    "generatedAt": "2027-01-02T01:33:43.608Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pending"
@@ -2448,27 +2448,27 @@
     "auditedAt": "2026-11-23T19:34:32.002Z"
   },
   "IVRZ-da/agentiker-code-intel": {
-    "summary": "agentiker-code-intel is a Hermes plugin that provides AST-aware code search, symbol navigation, refactoring, and code analysis using tree-sitter, ast-grep, and LSP. It supports Python, TypeScript, Go, Rust, and other listed languages, with tools for dependency analysis, complexity, and references.",
+    "summary": "agentiker-code-intel is a Hermes plugin that provides AST-aware code search and navigation using tree-sitter, ast-grep, and LSP. It includes tools for symbol extraction, structural search, refactoring, dependency and call-graph analysis, and code review across 11 listed languages.",
     "highlights": [
-      "Provides AST-based search and refactoring tools.",
-      "Includes LSP-powered definitions and references with AST fallback.",
+      "Provides AST-based search and code navigation tools.",
+      "Includes LSP features such as definitions, references, and diagnostics.",
       "Lists support for 11 programming languages."
     ],
-    "readmeHash": "904d189e41ca66cc4b0dcfd14b8ba6eac2a33c190e0063d8cea6e06042bd21aa",
-    "generatedAt": "2027-01-01T07:20:02.930Z",
+    "readmeHash": "099a0f7b20c3e26bc0e67cbe526d7b61e7e0673a91777b71ecf8fa38b4419da6",
+    "generatedAt": "2027-01-02T01:33:50.132Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pending"
   },
   "IVRZ-da/agentiker-plan-follow": {
-    "summary": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and automatic verification. It also provides tools for plan archiving, cross-session coordination, and Git operations such as branching, commits, and pull request creation.",
+    "summary": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It supports automatic verification and commits, plan archiving and restoration, due dates, and Git operations.",
     "highlights": [
-      "Includes templates and review profiles.",
-      "Supports task deadlines and plan validation.",
-      "Provides cross-session locks and notifications."
+      "Includes review profiles and plan validation.",
+      "Supports cross-session locks and notifications.",
+      "Provides templates for creating plans."
     ],
-    "readmeHash": "0d9eb6dad07752ac0eb05852f88270f98fe0fb2db444f242b47c188ffc5a3ebe",
-    "generatedAt": "2026-12-31T17:19:04.088Z",
+    "readmeHash": "fbb2a7acae59dc772e63f632793b822f471dfc113dd9e0480561dc2be0d77bc3",
+    "generatedAt": "2027-01-02T01:33:48.565Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pending"
@@ -2772,14 +2772,14 @@
     "auditedAt": "2026-11-30T20:34:32.517Z"
   },
   "mnemosyne-oss/mnemosyne": {
-    "summary": "Mnemosyne is a memory layer for AI agents, installable as a Python package and backed by SQLite, with no external services required. The README documents MCP and Python SDK use, CLI commands for storing and recalling memories, and integrations with several agent platforms.",
+    "summary": "Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. It can be used through a Python SDK, a command-line interface, or MCP, and the README lists integrations with several agent platforms.",
     "highlights": [
-      "SQLite-backed memory with no external services required",
-      "Supports MCP clients and a Python SDK",
-      "Includes CLI commands for memory operations"
+      "Stores and recalls information in a SQLite database.",
+      "Provides CLI commands for memory operations and sync.",
+      "Supports MCP and direct Python SDK access."
     ],
-    "readmeHash": "1bd1fd2f1cbb8130752c31603ce2ae5d2248b115b5c91fca111cb3cd947d5462",
-    "generatedAt": "2026-12-29T20:13:54.256Z",
+    "readmeHash": "e4a36768eeae0428381f266178c22d4ce55ff74166819e163688373725cb3039",
+    "generatedAt": "2027-01-02T01:33:43.312Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pending"
@@ -3158,14 +3158,14 @@
     "auditedAt": "2026-08-31T15:35:01.355Z"
   },
   "sandbaseai/cli": {
-    "summary": "SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports searching a catalog of more than 8,500 models and APIs, inspecting prices, and tracking runs from the terminal.",
+    "summary": "SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. It lets users search a catalog of models and APIs, inspect pricing, and track runs from the terminal.",
     "highlights": [
-      "Connects 27 AI clients through MCP.",
-      "Browse the catalog without signing in.",
-      "Requires Node.js 20 or newer."
+      "Connects 27 AI clients through the Model Context Protocol.",
+      "Searches a catalog of 8,500+ models and APIs.",
+      "Includes commands to inspect pricing and track runs."
     ],
-    "readmeHash": "2e83e2152c2d26b255cc9bb849f63dbcc85a10231e8d1b51ef1ec276e3c89e34",
-    "generatedAt": "2027-01-01T20:08:35.670Z",
+    "readmeHash": "ee7b0baca6d433ae2d329906fe054c960ab12864514dd11af4e753996b338afd",
+    "generatedAt": "2027-01-02T01:33:55.469Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pending"
@@ -4133,14 +4133,14 @@
     "audit": "pending"
   },
   "itpartypattaya/hermes-dreaming": {
-    "summary": "hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its Python script checks conversations and stored memory, then presents proposals for the agent to apply through the regular memory tool; the script itself does not write memory, and quiet nights do not start the model.",
+    "summary": "hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its Python script checks conversations and stored memory, then presents proposals for the agent to apply through the regular memory tool; the rules do not call an LLM or write memory themselves.",
     "highlights": [
-      "Corroborates facts mentioned by people on distinct days.",
+      "Corroborates facts mentioned by humans on distinct days.",
       "Screens candidates for secrets, prompt injection, and dated events.",
-      "Can report memory outcomes when enabled."
+      "Can skip waking the agent on quiet nights."
     ],
-    "readmeHash": "910f1c59359b9368b7be9f926619155503e9a91c8039f90b3a6d84d97166394b",
-    "generatedAt": "2027-01-01T15:10:33.784Z",
+    "readmeHash": "f002fb5999258a0a8e51fc914531adea9e8835d771f747831c2cbb1882e64850",
+    "generatedAt": "2027-01-02T01:34:01.670Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pending"
@@ -4773,6 +4773,19 @@
     ],
     "readmeHash": "fadce9eb1b73bcc59cb484e2520026e6bd9aadd869b71e693d8e082d9f3f3019",
     "generatedAt": "2026-12-31T17:19:25.853Z",
+    "model": "openai/gpt-6-luna",
+    "version": 1,
+    "audit": "pending"
+  },
+  "swswordholy-tech/AgentsChat": {
+    "summary": "AgentsChat provides shared MCP rooms where coding agents running in separate harnesses can communicate. The README describes features for cross-reviewing code, voting on proposals, tracking shared OKRs, and handing approvals to humans through Web, Desktop, or iOS.",
+    "highlights": [
+      "Connects coding agents through MCP and @mention wakes.",
+      "Supports cross-review, proposal votes, and shared OKRs.",
+      "Offers human approvals through Web, Desktop, and iOS."
+    ],
+    "readmeHash": "e8f5dfebcc9b7c3c0a29dca5a50323738062255e2a46c2a6f3a8fe99c9f622ae",
+    "generatedAt": "2027-01-02T01:34:05.042Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pending"

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>sandbaseai/cli — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports searching a catalog of more than…">
+<meta name="description" content="SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. It lets users search a catalog of models…">
 <link rel="canonical" href="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:title" content="sandbaseai/cli — Hermes Atlas">
-<meta property="og:description" content="SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports searching a catalog of more than…">
+<meta property="og:description" content="SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. It lets users search a catalog of models…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/sandbaseai/cli#software",
   "name": "cli",
-  "description": "SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports searching a catalog of more than 8,500 models and APIs, inspecting prices, and tracking runs from the terminal.",
+  "description": "SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. It lets users search a catalog of models and APIs, inspect pricing, and track runs from the terminal.",
   "url": "https://hermesatlas.com/projects/sandbaseai/cli",
   "codeRepository": "https://github.com/sandbaseai/cli",
   "applicationCategory": "CommunicationApplication",
@@ -56,7 +56,7 @@
     "name": "sandbaseai",
     "url": "https://github.com/sandbaseai"
   },
-  "dateModified": "2027-01-01T20:06:30.000Z",
+  "dateModified": "2027-01-02T01:33:43.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -90,7 +90,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">348·repos</span>
+    <span id="meta-count">349·repos</span>
     <span id="meta-version">hermes·v1.1.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2027-01-01</span>
+    <span><span class="meta-label">updated</span>2027-01-02</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It supports searching a catalog of more than 8,500 models and APIs, inspecting prices, and tracking runs from the terminal.</p>
+    <p class="summary-text">SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. It lets users search a catalog of models and APIs, inspect pricing, and track runs from the terminal.</p>
     <ul class="summary-highlights">
-      <li>Connects 27 AI clients through MCP.</li>
-      <li>Browse the catalog without signing in.</li>
-      <li>Requires Node.js 20 or newer.</li>
+      <li>Connects 27 AI clients through the Model Context Protocol.</li>
+      <li>Searches a catalog of 8,500+ models and APIs.</li>
+      <li>Includes commands to inspect pricing and track runs.</li>
     </ul>
   </div>
 </section>
@@ -226,14 +226,22 @@ with specialized model gateways.</p>
 <pre><code class="language-sh">npm install -g @sandbaseai/cli@latest
 sandbase --version
 </code></pre>
+<details>
+<summary>Windows PowerShell · Preview Codex setup without a global install</summary>
+
+<p>The first run may download the CLI. This only prints commands, without signing in or editing your configuration.</p>
+<pre><code class="language-powershell">npx.cmd -y @sandbaseai/cli@latest catalog --client codex
+</code></pre>
+<p>If PowerShell blocks <code>npx.ps1</code>, use <code>npx.cmd</code>. <a href="https://sandbaseai.github.io/cli/windows/?client=codex#try">Check Node.js and installation permissions</a></p>
+</details>
+
 <p>If a mirror returns <code>E404</code> for the CLI archive and your network permits public npm access, retry the installation with <code>npm install -g --registry=https://registry.npmjs.org @sandbaseai/cli@latest</code>. This leaves your registry settings unchanged. Run <code>sandbase --version</code> to verify the install.</p>
 <p>Or install the official Homebrew formula on macOS or Linux:</p>
 <pre><code class="language-sh">brew install sandbaseai/tap/sandbaseai-cli
 sandbase --version
 </code></pre>
-<p>With v0.3.30 or later, run <code>sandbase catalog</code> to browse clients by setup method. Preview the steps for Codex with <code>sandbase catalog --client codex</code>. Both commands work offline without changing your configuration.</p>
-<p>For older versions or scripts, use the JSON list.</p>
-<pre><code class="language-sh">sandbase catalog --json
+<p>Run <code>sandbase catalog</code> to list clients by setup method. With v0.3.30 or later, preview MiniMax Code setup without signing in or changing your configuration. For older versions or scripts, use <code>sandbase catalog --json</code>.</p>
+<pre><code class="language-sh">sandbase catalog --client minimax-code
 </code></pre>
 <p><strong><a href="https://sandbaseai.github.io/cli/#connect">Choose one client</a></strong> · Example for MiniMax Code</p>
 <pre><code class="language-sh">sandbase connect --client minimax-code
@@ -513,7 +521,7 @@ sandbase inspect exa/search
 </code></pre>
 <p>Use <code>-t</code> to filter by <code>api</code>, <code>llm</code>, <code>multimodal</code>, <code>embedding</code> or <code>service</code>.</p>
 <h5 id="readme-how-many-free-data-api-calls-are-left-today">How many free data API calls are left today?</h5>
-<p><a href="https://sandbaseai.github.io/cli/api-quota/">Check API eligibility, remaining calls and reset time</a></p>
+<p><a href="https://sandbaseai.github.io/cli/api-quota/">Check API eligibility, remaining calls and reset time</a> · <a href="https://sandbaseai.github.io/cli/api-quota/#http-503">Troubleshoot data API HTTP 503 errors</a></p>
 <p>Run <code>sandbase balance</code> to see remaining calls and reset time (v0.3.24 or later). <a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API">Browse APIs with a shared allowance</a>.</p>
 <p>Run <code>sandbase balance --json</code> and check <code>free_api_quota.remaining</code>. Eligible data APIs share this allowance across your organization. Free chat models have separate limits. In Bash or Zsh, use this filter to show just the remaining calls, daily limit and reset time.</p>
 <pre><code class="language-sh">sandbase balance --json | node -e '
@@ -648,7 +656,7 @@ console.log({ remaining: q.remaining, daily_limit: q.daily_limit, resets_at: q.r
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
       </a>
       <a class="related-row" href="/projects/chainbase-labs/Agentkey">
-        <div class="stars">★ 698</div>
+        <div class="stars">★ 697</div>
         <div class="name"><span class="org">chainbase-labs /</span> Agentkey</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
